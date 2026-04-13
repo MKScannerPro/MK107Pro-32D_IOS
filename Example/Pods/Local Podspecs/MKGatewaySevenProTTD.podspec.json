@@ -28,62 +28,92 @@
       "name": "Target",
       "source_files": "MKGatewaySevenProTTD/Classes/Target/**",
       "dependencies": {
-        "MKBaseModuleLibrary": [],
-        "MKGatewaySevenProTTD/Functions": []
+        "MKBaseModuleLibrary": [
+
+        ],
+        "MKGatewaySevenProTTD/Functions": [
+
+        ]
       }
     },
     {
       "name": "CTMediator",
       "source_files": "MKGatewaySevenProTTD/Classes/CTMediator/**",
       "dependencies": {
-        "CTMediator": [],
-        "MKBaseModuleLibrary": []
+        "CTMediator": [
+
+        ],
+        "MKBaseModuleLibrary": [
+
+        ]
       }
     },
     {
       "name": "DeviceModel",
       "source_files": "MKGatewaySevenProTTD/Classes/DeviceModel/**",
       "dependencies": {
-        "MKBaseModuleLibrary": [],
-        "MKGatewaySevenProTTD/SDK/MQTT": []
+        "MKBaseModuleLibrary": [
+
+        ],
+        "MKGatewaySevenProTTD/SDK/MQTT": [
+
+        ]
       }
     },
     {
       "name": "Expand",
       "dependencies": {
-        "MKBaseModuleLibrary": [],
-        "MKCustomUIModule": []
+        "MKBaseModuleLibrary": [
+
+        ],
+        "MKCustomUIModule": [
+
+        ]
       },
       "subspecs": [
         {
           "name": "BleBaseController",
           "source_files": "MKGatewaySevenProTTD/Classes/Expand/BleBaseController/**",
           "dependencies": {
-            "MKGatewaySevenProTTD/SDK/BLE": []
+            "MKGatewaySevenProTTD/SDK/BLE": [
+
+            ]
           }
         },
         {
           "name": "BaseController",
           "source_files": "MKGatewaySevenProTTD/Classes/Expand/BaseController/**",
           "dependencies": {
-            "MKGatewaySevenProTTD/SDK/MQTT": [],
-            "MKGatewaySevenProTTD/DeviceModel": []
+            "MKGatewaySevenProTTD/SDK/MQTT": [
+
+            ],
+            "MKGatewaySevenProTTD/DeviceModel": [
+
+            ]
           }
         },
         {
           "name": "DatabaseManager",
           "source_files": "MKGatewaySevenProTTD/Classes/Expand/DatabaseManager/**",
           "dependencies": {
-            "FMDB": [],
-            "MKGatewaySevenProTTD/DeviceModel": []
+            "FMDB": [
+
+            ],
+            "MKGatewaySevenProTTD/DeviceModel": [
+
+            ]
           }
         },
         {
           "name": "ExcelManager",
           "source_files": "MKGatewaySevenProTTD/Classes/Expand/ExcelManager/**",
           "dependencies": {
-            "libxlsxwriter": [],
-            "SSZipArchive": []
+            "libxlsxwriter": [
+
+            ],
+            "SSZipArchive": [
+
+            ]
           }
         },
         {
@@ -157,7 +187,9 @@
           "name": "BLE",
           "source_files": "MKGatewaySevenProTTD/Classes/SDK/BLE/**",
           "dependencies": {
-            "MKBaseBleModule": []
+            "MKBaseBleModule": [
+
+            ]
           }
         },
         {
@@ -167,16 +199,24 @@
               "name": "Manager",
               "source_files": "MKGatewaySevenProTTD/Classes/SDK/MQTT/Manager/**",
               "dependencies": {
-                "MKBaseModuleLibrary": [],
-                "MKBaseMQTTModule": []
+                "MKBaseModuleLibrary": [
+
+                ],
+                "MKBaseMQTTModule": [
+
+                ]
               }
             },
             {
               "name": "SDK",
               "source_files": "MKGatewaySevenProTTD/Classes/SDK/MQTT/SDK/**",
               "dependencies": {
-                "MKBaseModuleLibrary": [],
-                "MKGatewaySevenProTTD/SDK/MQTT/Manager": []
+                "MKBaseModuleLibrary": [
+
+                ],
+                "MKGatewaySevenProTTD/SDK/MQTT/Manager": [
+
+                ]
               }
             }
           ]
@@ -187,20 +227,38 @@
       "name": "LoginManager",
       "source_files": "MKGatewaySevenProTTD/Classes/LoginManager/**",
       "dependencies": {
-        "MKIotCloudManager": []
+        "MKIotCloudManager": [
+
+        ]
       }
     },
     {
       "name": "Functions",
       "dependencies": {
-        "MKGatewaySevenProTTD/SDK": [],
-        "MKGatewaySevenProTTD/Expand": [],
-        "MKGatewaySevenProTTD/CTMediator": [],
-        "MKGatewaySevenProTTD/DeviceModel": [],
-        "MKGatewaySevenProTTD/LoginManager": [],
-        "MKBaseModuleLibrary": [],
-        "MKCustomUIModule": [],
-        "MLInputDodger": []
+        "MKGatewaySevenProTTD/SDK": [
+
+        ],
+        "MKGatewaySevenProTTD/Expand": [
+
+        ],
+        "MKGatewaySevenProTTD/CTMediator": [
+
+        ],
+        "MKGatewaySevenProTTD/DeviceModel": [
+
+        ],
+        "MKGatewaySevenProTTD/LoginManager": [
+
+        ],
+        "MKBaseModuleLibrary": [
+
+        ],
+        "MKCustomUIModule": [
+
+        ],
+        "MLInputDodger": [
+
+        ]
       },
       "subspecs": [
         {
@@ -213,7 +271,9 @@
             {
               "name": "Pages",
               "dependencies": {
-                "MKGatewaySevenProTTD/Functions/AddDeviceModules/ParamsModel": []
+                "MKGatewaySevenProTTD/Functions/AddDeviceModules/ParamsModel": [
+
+                ]
               },
               "subspecs": [
                 {
@@ -223,7 +283,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/AddDeviceModules/Pages/BleDeviceInfoPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleDeviceInfoPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleDeviceInfoPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -239,7 +301,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/AddDeviceModules/Pages/BleDeviceInfoV2Page/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleDeviceInfoV2Page/Model": []
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleDeviceInfoV2Page/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -255,7 +319,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/AddDeviceModules/Pages/BleScannerFilterPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleScannerFilterPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleScannerFilterPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -271,9 +337,15 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/AddDeviceModules/Pages/BleWifiSettingsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleWifiSettingsPage/Model": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleWifiSettingsPage/View": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/NearbyWifiPage": []
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleWifiSettingsPage/Model": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleWifiSettingsPage/View": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/NearbyWifiPage": [
+
+                        ]
                       }
                     },
                     {
@@ -293,7 +365,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/AddDeviceModules/Pages/BleAdvBeaconPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleAdvBeaconPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleAdvBeaconPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -309,7 +383,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/AddDeviceModules/Pages/BleAdvBeaconV2Page/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleAdvBeaconV2Page/Model": []
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleAdvBeaconV2Page/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -334,13 +410,27 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/AddDeviceModules/Pages/DeviceParamsListPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleDeviceInfoPage": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleScannerFilterPage": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleWifiSettingsPage": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleAdvBeaconPage": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/ConnectSuccessPage": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/NTPTimezonePage": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/ServerForDevice": []
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleDeviceInfoPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleScannerFilterPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleWifiSettingsPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleAdvBeaconPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/ConnectSuccessPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/NTPTimezonePage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/ServerForDevice": [
+
+                        ]
                       }
                     }
                   ]
@@ -352,13 +442,27 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/AddDeviceModules/Pages/DeviceParamsListV2Page/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleAdvBeaconV2Page": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleDeviceInfoV2Page": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleWifiSettingsPage": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleScannerFilterPage": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/ConnectSuccessPage": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/NTPTimezonePage": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/ServerForDevice": []
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleAdvBeaconV2Page": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleDeviceInfoV2Page": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleWifiSettingsPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/BleScannerFilterPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/ConnectSuccessPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/NTPTimezonePage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/ServerForDevice": [
+
+                        ]
                       }
                     }
                   ]
@@ -370,7 +474,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/AddDeviceModules/Pages/NearbyWifiPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/NearbyWifiPage/View": []
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/NearbyWifiPage/View": [
+
+                        ]
                       }
                     },
                     {
@@ -386,7 +492,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/AddDeviceModules/Pages/NTPTimezonePage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/NTPTimezonePage/Model": []
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/NTPTimezonePage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -402,8 +510,12 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/AddDeviceModules/Pages/ServerForDevice/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/ServerForDevice/Model": [],
-                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/ServerForDevice/View": []
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/ServerForDevice/Model": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/AddDeviceModules/Pages/ServerForDevice/View": [
+
+                        ]
                       }
                     },
                     {
@@ -427,11 +539,21 @@
               "name": "Controller",
               "source_files": "MKGatewaySevenProTTD/Classes/Functions/DeviceDataPage/Controller/**",
               "dependencies": {
-                "MKGatewaySevenProTTD/Functions/DeviceDataPage/View": [],
-                "MKGatewaySevenProTTD/Functions/SettingPages": [],
-                "MKGatewaySevenProTTD/Functions/FilterPages/UploadOptionPage": [],
-                "MKGatewaySevenProTTD/Functions/FilterPages/UploadOptionV2Page": [],
-                "MKGatewaySevenProTTD/Functions/ManageBleModules": []
+                "MKGatewaySevenProTTD/Functions/DeviceDataPage/View": [
+
+                ],
+                "MKGatewaySevenProTTD/Functions/SettingPages": [
+
+                ],
+                "MKGatewaySevenProTTD/Functions/FilterPages/UploadOptionPage": [
+
+                ],
+                "MKGatewaySevenProTTD/Functions/FilterPages/UploadOptionV2Page": [
+
+                ],
+                "MKGatewaySevenProTTD/Functions/ManageBleModules": [
+
+                ]
               }
             },
             {
@@ -447,11 +569,21 @@
               "name": "Controller",
               "source_files": "MKGatewaySevenProTTD/Classes/Functions/DeviceListPage/Controller/**",
               "dependencies": {
-                "MKGatewaySevenProTTD/Functions/DeviceListPage/View": [],
-                "MKGatewaySevenProTTD/Functions/DeviceListPage/Model": [],
-                "MKGatewaySevenProTTD/Functions/ServerForApp": [],
-                "MKGatewaySevenProTTD/Functions/ScanPage": [],
-                "MKGatewaySevenProTTD/Functions/DeviceDataPage": []
+                "MKGatewaySevenProTTD/Functions/DeviceListPage/View": [
+
+                ],
+                "MKGatewaySevenProTTD/Functions/DeviceListPage/Model": [
+
+                ],
+                "MKGatewaySevenProTTD/Functions/ServerForApp": [
+
+                ],
+                "MKGatewaySevenProTTD/Functions/ScanPage": [
+
+                ],
+                "MKGatewaySevenProTTD/Functions/DeviceDataPage": [
+
+                ]
               }
             },
             {
@@ -462,7 +594,9 @@
               "name": "View",
               "source_files": "MKGatewaySevenProTTD/Classes/Functions/DeviceListPage/View/**",
               "dependencies": {
-                "MKGatewaySevenProTTD/Functions/DeviceListPage/Model": []
+                "MKGatewaySevenProTTD/Functions/DeviceListPage/Model": [
+
+                ]
               }
             }
           ]
@@ -477,7 +611,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/DataUploadIntervalPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/DataUploadIntervalPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/DataUploadIntervalPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -493,7 +629,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/DuplicateDataFilterPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/DuplicateDataFilterPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/DuplicateDataFilterPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -509,7 +647,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByAdvNamePage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByAdvNamePage/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByAdvNamePage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -525,8 +665,12 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByBeaconPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByBeaconPage/Header": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByBeaconPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByBeaconPage/Header": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByBeaconPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -537,7 +681,9 @@
                   "name": "Model",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByBeaconPage/Model/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByBeaconPage/Header": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByBeaconPage/Header": [
+
+                    ]
                   }
                 }
               ]
@@ -549,7 +695,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByButtonPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByButtonPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByButtonPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -565,7 +713,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByMacPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByMacPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByMacPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -581,7 +731,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByNanoBeaconPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByNanoBeaconPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByNanoBeaconPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -597,7 +749,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByOtherPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByOtherPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByOtherPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -613,7 +767,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByPirPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByPirPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByPirPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -629,17 +785,39 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByRawDataPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByRawDataPage/Model": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByBeaconPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByUIDPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByURLPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTLMPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTofPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByButtonPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTag": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByPirPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByNanoBeaconPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByOtherPage": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByRawDataPage/Model": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByBeaconPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByUIDPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByURLPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTLMPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTofPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByButtonPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTag": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByPirPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByNanoBeaconPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByOtherPage": [
+
+                    ]
                   }
                 },
                 {
@@ -655,16 +833,36 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByRawDataV2Page/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByRawDataV2Page/Model": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByBeaconPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByUIDPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByURLPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTLMPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByButtonPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTag": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByPirPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTofPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByOtherPage": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByRawDataV2Page/Model": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByBeaconPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByUIDPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByURLPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTLMPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByButtonPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTag": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByPirPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTofPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByOtherPage": [
+
+                    ]
                   }
                 },
                 {
@@ -680,7 +878,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByTag/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTag/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTag/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -696,7 +896,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByTLMPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTLMPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTLMPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -712,7 +914,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByTofPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTofPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByTofPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -728,7 +932,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByUIDPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByUIDPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByUIDPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -744,7 +950,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/FilterByURLPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByURLPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByURLPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -760,7 +968,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/UploadDataOptionPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/UploadDataOptionPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/UploadDataOptionPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -776,12 +986,24 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/UploadOptionPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/UploadOptionPage/Model": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/DuplicateDataFilterPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/UploadDataOptionPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByMacPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByAdvNamePage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByRawDataPage": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/UploadOptionPage/Model": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/DuplicateDataFilterPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/UploadDataOptionPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByMacPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByAdvNamePage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByRawDataPage": [
+
+                    ]
                   }
                 },
                 {
@@ -797,13 +1019,27 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/FilterPages/UploadOptionV2Page/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/FilterPages/UploadOptionV2Page/Model": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/DuplicateDataFilterPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/DataUploadIntervalPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/UploadDataOptionPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByMacPage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByAdvNamePage": [],
-                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByRawDataV2Page": []
+                    "MKGatewaySevenProTTD/Functions/FilterPages/UploadOptionV2Page/Model": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/DuplicateDataFilterPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/DataUploadIntervalPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/UploadDataOptionPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByMacPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByAdvNamePage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/FilterPages/FilterByRawDataV2Page": [
+
+                    ]
                   }
                 },
                 {
@@ -824,7 +1060,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/ButtonDFUPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -843,11 +1081,21 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRRemoteReminderPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRAccDataPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCREventAlarmPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRAdvParamsPage": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRRemoteReminderPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRAccDataPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCREventAlarmPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRAdvParamsPage": [
+
+                        ]
                       }
                     }
                   ]
@@ -859,7 +1107,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRRemoteReminderPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRRemoteReminderPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRRemoteReminderPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -875,7 +1125,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRAccDataPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRAccDataPage/View": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRAccDataPage/View": [
+
+                        ]
                       }
                     },
                     {
@@ -891,7 +1143,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRAdvParamsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRAdvParamsPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRAdvParamsPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -907,8 +1161,12 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPBCRPages/BXPButtonCREventAlarmPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCREventAlarmPage/View": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCREventAlarmPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCREventAlarmPage/View": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCREventAlarmPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -933,11 +1191,21 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPBDPages/BXPButtonPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBDPages/BXPButtonPage/View": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBDPages/BXPButtonRemoteReminderPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBDPages/BXPButtonAccDataPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBDPages/BXPButtonAdvParamsPage": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBDPages/BXPButtonPage/View": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBDPages/BXPButtonRemoteReminderPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBDPages/BXPButtonAccDataPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBDPages/BXPButtonAdvParamsPage": [
+
+                        ]
                       }
                     },
                     {
@@ -953,7 +1221,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPBDPages/BXPButtonRemoteReminderPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBDPages/BXPButtonRemoteReminderPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBDPages/BXPButtonRemoteReminderPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -978,7 +1248,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPBDPages/BXPButtonAdvParamsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBDPages/BXPButtonAdvParamsPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBDPages/BXPButtonAdvParamsPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1008,7 +1280,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPCPages/BXPCAdvParamsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCAdvParamsPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCAdvParamsPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1024,12 +1298,24 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPCPages/BXPCPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCRealTimeTHDataPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCHistoricalTHDataPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCAccDataPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCTHDataSampleRatePage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCAdvParamsPage": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCRealTimeTHDataPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCHistoricalTHDataPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCAccDataPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCTHDataSampleRatePage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCAdvParamsPage": [
+
+                        ]
                       }
                     }
                   ]
@@ -1041,7 +1327,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPCPages/BXPCHistoricalTHDataPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCHistoricalTHDataPage/View": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCHistoricalTHDataPage/View": [
+
+                        ]
                       }
                     },
                     {
@@ -1066,7 +1354,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPCPages/BXPCTHDataSampleRatePage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCTHDataSampleRatePage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCTHDataSampleRatePage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1087,10 +1377,18 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPDPages/BXPDPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPDPages/BXPDAccDataPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPDPages/BXPDAccParamsPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPDPages/BXPDAdvParamsPage": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPDPages/BXPDAccDataPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPDPages/BXPDAccParamsPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPDPages/BXPDAdvParamsPage": [
+
+                        ]
                       }
                     }
                   ]
@@ -1111,7 +1409,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPDPages/BXPDAccParamsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPDPages/BXPDAccParamsPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPDPages/BXPDAccParamsPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1127,7 +1427,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPDPages/BXPDAdvParamsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPDPages/BXPDAdvParamsPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPDPages/BXPDAdvParamsPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1157,8 +1459,12 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPSPages/BXPSAdvParamsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSAdvParamsPage/Model": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSAdvParamsPage/View": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSAdvParamsPage/Model": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSAdvParamsPage/View": [
+
+                        ]
                       }
                     },
                     {
@@ -1187,14 +1493,30 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPSPages/BXPSPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSRealTimeTHDataPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSHistoricalTHDataPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSAccDataPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSTHDataSampleRatePage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSHallCountPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSRemoteReminderPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSAdvParamsPage": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSRealTimeTHDataPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSHistoricalTHDataPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSAccDataPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSTHDataSampleRatePage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSHallCountPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSRemoteReminderPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSAdvParamsPage": [
+
+                        ]
                       }
                     }
                   ]
@@ -1206,7 +1528,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPSPages/BXPSHistoricalTHDataPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSHistoricalTHDataPage/View": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSHistoricalTHDataPage/View": [
+
+                        ]
                       }
                     },
                     {
@@ -1231,7 +1555,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPSPages/BXPSTHDataSampleRatePage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSTHDataSampleRatePage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSTHDataSampleRatePage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1247,7 +1573,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPSPages/BXPSRemoteReminderPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSRemoteReminderPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSRemoteReminderPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1277,7 +1605,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPTPages/BXPTAccParamsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTAccParamsPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTAccParamsPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1293,7 +1623,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPTPages/BXPTAdvParamsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTAdvParamsPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTAdvParamsPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1318,12 +1650,24 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPTPages/BXPTPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTAccDataPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTAccParamsPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTAdvParamsPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTMotionEventPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTRemoteReminderPage": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTAccDataPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTAccParamsPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTAdvParamsPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTMotionEventPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTRemoteReminderPage": [
+
+                        ]
                       }
                     }
                   ]
@@ -1335,7 +1679,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/BXPTPages/BXPTRemoteReminderPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTRemoteReminderPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTRemoteReminderPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1353,16 +1699,36 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/ManageBleDevicesPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/ManageBleModules/ManageBleDevicesPage/View": [],
-                    "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBDPages/BXPButtonPage": [],
-                    "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRPage": [],
-                    "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCPage": [],
-                    "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPDPages/BXPDPage": [],
-                    "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTPage": [],
-                    "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSPage": [],
-                    "MKGatewaySevenProTTD/Functions/ManageBleModules/PirPages": [],
-                    "MKGatewaySevenProTTD/Functions/ManageBleModules/MKTofPages": [],
-                    "MKGatewaySevenProTTD/Functions/ManageBleModules/NormalConnectedPage": []
+                    "MKGatewaySevenProTTD/Functions/ManageBleModules/ManageBleDevicesPage/View": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBDPages/BXPButtonPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPBCRPages/BXPButtonCRPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPCPages/BXPCPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPDPages/BXPDPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPTPages/BXPTPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/ManageBleModules/BXPSPages/BXPSPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/ManageBleModules/PirPages": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/ManageBleModules/MKTofPages": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/ManageBleModules/NormalConnectedPage": [
+
+                    ]
                   }
                 },
                 {
@@ -1390,7 +1756,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/MKTofPages/TofAdvParamsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/MKTofPages/TofAdvParamsPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/MKTofPages/TofAdvParamsPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1406,11 +1774,21 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/MKTofPages/TofPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/MKTofPages/TofAdvParamsPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/MKTofPages/TofSensorDataPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/MKTofPages/TofSensorParamsPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/MKTofPages/TofAccDataPage": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/MKTofPages/TofAdvParamsPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/MKTofPages/TofSensorDataPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/MKTofPages/TofSensorParamsPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/MKTofPages/TofAccDataPage": [
+
+                        ]
                       }
                     }
                   ]
@@ -1431,7 +1809,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/MKTofPages/TofSensorParamsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/MKTofPages/TofSensorParamsPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/MKTofPages/TofSensorParamsPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1449,7 +1829,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/NormalConnectedPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/ManageBleModules/NormalConnectedPage/View": []
+                    "MKGatewaySevenProTTD/Functions/ManageBleModules/NormalConnectedPage/View": [
+
+                    ]
                   }
                 },
                 {
@@ -1468,7 +1850,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/PirPages/PirAdvParamsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/PirPages/PirAdvParamsPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/PirPages/PirAdvParamsPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1484,10 +1868,18 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/PirPages/PirPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/PirPages/PirAdvParamsPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/PirPages/PirSensorDataPage": [],
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/PirPages/PirSensorParamsPage": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/ButtonDFUPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/PirPages/PirAdvParamsPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/PirPages/PirSensorDataPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/PirPages/PirSensorParamsPage": [
+
+                        ]
                       }
                     }
                   ]
@@ -1508,7 +1900,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/ManageBleModules/PirPages/PirSensorParamsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/ManageBleModules/PirPages/PirSensorParamsPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/ManageBleModules/PirPages/PirSensorParamsPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1528,9 +1922,15 @@
               "name": "Controller",
               "source_files": "MKGatewaySevenProTTD/Classes/Functions/ScanPage/Controller/**",
               "dependencies": {
-                "MKGatewaySevenProTTD/Functions/ScanPage/Model": [],
-                "MKGatewaySevenProTTD/Functions/ScanPage/View": [],
-                "MKGatewaySevenProTTD/Functions/AddDeviceModules": []
+                "MKGatewaySevenProTTD/Functions/ScanPage/Model": [
+
+                ],
+                "MKGatewaySevenProTTD/Functions/ScanPage/View": [
+
+                ],
+                "MKGatewaySevenProTTD/Functions/AddDeviceModules": [
+
+                ]
               }
             },
             {
@@ -1541,7 +1941,9 @@
               "name": "View",
               "source_files": "MKGatewaySevenProTTD/Classes/Functions/ScanPage/View/**",
               "dependencies": {
-                "MKGatewaySevenProTTD/Functions/ScanPage/Model": []
+                "MKGatewaySevenProTTD/Functions/ScanPage/Model": [
+
+                ]
               }
             }
           ]
@@ -1553,8 +1955,12 @@
               "name": "Controller",
               "source_files": "MKGatewaySevenProTTD/Classes/Functions/ServerForApp/Controller/**",
               "dependencies": {
-                "MKGatewaySevenProTTD/Functions/ServerForApp/Model": [],
-                "MKGatewaySevenProTTD/Functions/ServerForApp/View": []
+                "MKGatewaySevenProTTD/Functions/ServerForApp/Model": [
+
+                ],
+                "MKGatewaySevenProTTD/Functions/ServerForApp/View": [
+
+                ]
               }
             },
             {
@@ -1577,7 +1983,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/DeviceInfoPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/SettingPages/DeviceInfoPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/SettingPages/DeviceInfoPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -1596,9 +2004,15 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/ModifyNetworkPages/MqttParamsListPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/SettingPages/ModifyNetworkPages/MqttParamsListPage/Model": [],
-                        "MKGatewaySevenProTTD/Functions/SettingPages/ModifyNetworkPages/MqttServerPage": [],
-                        "MKGatewaySevenProTTD/Functions/SettingPages/ModifyNetworkPages/MqttWifiSettingsPage": []
+                        "MKGatewaySevenProTTD/Functions/SettingPages/ModifyNetworkPages/MqttParamsListPage/Model": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/SettingPages/ModifyNetworkPages/MqttServerPage": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/SettingPages/ModifyNetworkPages/MqttWifiSettingsPage": [
+
+                        ]
                       }
                     },
                     {
@@ -1614,8 +2028,12 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/ModifyNetworkPages/MqttServerPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/SettingPages/ModifyNetworkPages/MqttServerPage/Model": [],
-                        "MKGatewaySevenProTTD/Functions/SettingPages/ModifyNetworkPages/MqttServerPage/View": []
+                        "MKGatewaySevenProTTD/Functions/SettingPages/ModifyNetworkPages/MqttServerPage/Model": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/SettingPages/ModifyNetworkPages/MqttServerPage/View": [
+
+                        ]
                       }
                     },
                     {
@@ -1635,7 +2053,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/ModifyNetworkPages/MqttWifiSettingsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/SettingPages/ModifyNetworkPages/MqttWifiSettingsPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/SettingPages/ModifyNetworkPages/MqttWifiSettingsPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1656,7 +2076,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/NormalSettings/AdvBeaconPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/AdvBeaconPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/AdvBeaconPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1672,7 +2094,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/NormalSettings/AdvBeaconV2Page/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/AdvBeaconV2Page/Model": []
+                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/AdvBeaconV2Page/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1688,7 +2112,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/NormalSettings/CommunicatePage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/CommunicatePage/Model": []
+                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/CommunicatePage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1704,7 +2130,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/NormalSettings/DataReportPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/DataReportPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/DataReportPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1720,7 +2148,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/NormalSettings/IndicatorSettingsPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/IndicatorSettingsPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/IndicatorSettingsPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1736,7 +2166,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/NormalSettings/NetworkStatusPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/NetworkStatusPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/NetworkStatusPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1752,7 +2184,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/NormalSettings/NTPServerPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/NTPServerPage/Model": []
+                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/NTPServerPage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1768,7 +2202,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/NormalSettings/ReconnectTimePage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/ReconnectTimePage/Model": []
+                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/ReconnectTimePage/Model": [
+
+                        ]
                       }
                     },
                     {
@@ -1784,7 +2220,9 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/NormalSettings/ResetByButtonPage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/ResetByButtonPage/View": []
+                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/ResetByButtonPage/View": [
+
+                        ]
                       }
                     },
                     {
@@ -1800,8 +2238,12 @@
                       "name": "Controller",
                       "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/NormalSettings/SystemTimePage/Controller/**",
                       "dependencies": {
-                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/SystemTimePage/View": [],
-                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/NTPServerPage": []
+                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/SystemTimePage/View": [
+
+                        ],
+                        "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings/NTPServerPage": [
+
+                        ]
                       }
                     },
                     {
@@ -1819,7 +2261,9 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/OTAPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/SettingPages/OTAPage/Model": []
+                    "MKGatewaySevenProTTD/Functions/SettingPages/OTAPage/Model": [
+
+                    ]
                   }
                 },
                 {
@@ -1835,11 +2279,21 @@
                   "name": "Controller",
                   "source_files": "MKGatewaySevenProTTD/Classes/Functions/SettingPages/SettingPage/Controller/**",
                   "dependencies": {
-                    "MKGatewaySevenProTTD/Functions/SettingPages/SettingPage/Model": [],
-                    "MKGatewaySevenProTTD/Functions/SettingPages/DeviceInfoPage": [],
-                    "MKGatewaySevenProTTD/Functions/SettingPages/ModifyNetworkPages": [],
-                    "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings": [],
-                    "MKGatewaySevenProTTD/Functions/SettingPages/OTAPage": []
+                    "MKGatewaySevenProTTD/Functions/SettingPages/SettingPage/Model": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/SettingPages/DeviceInfoPage": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/SettingPages/ModifyNetworkPages": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/SettingPages/NormalSettings": [
+
+                    ],
+                    "MKGatewaySevenProTTD/Functions/SettingPages/OTAPage": [
+
+                    ]
                   }
                 },
                 {
@@ -1857,7 +2311,9 @@
               "name": "Controller",
               "source_files": "MKGatewaySevenProTTD/Classes/Functions/SyncDevicePage/Controller/**",
               "dependencies": {
-                "MKGatewaySevenProTTD/Functions/SyncDevicePage/View": []
+                "MKGatewaySevenProTTD/Functions/SyncDevicePage/View": [
+
+                ]
               }
             },
             {
