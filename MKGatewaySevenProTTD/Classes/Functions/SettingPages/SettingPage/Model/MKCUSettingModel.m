@@ -10,13 +10,13 @@
 
 #import "MKMacroDefines.h"
 
-#import "MKCUDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCUMQTTInterface.h"
 
 #import "MKMacroDefines.h"
 
-#import "MKCUDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCUMQTTInterface.h"
 
@@ -49,7 +49,7 @@
 #pragma mark - interface
 - (BOOL)readOutputSwitch {
     __block BOOL success = NO;
-    [MKCUMQTTInterface cu_readOutputSwitchWithMacAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCUMQTTInterface cu_readOutputSwitchWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.output = ([returnData[@"data"][@"switch_value"] integerValue] == 1);
         dispatch_semaphore_signal(self.semaphore);
@@ -62,7 +62,7 @@
 
 - (BOOL)readOutputControlByButton {
     __block BOOL success = NO;
-    [MKCUMQTTInterface cu_readOutputControlByButtonWithMacAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCUMQTTInterface cu_readOutputControlByButtonWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.outputByButton = ([returnData[@"data"][@"switch_value"] integerValue] == 1);
         dispatch_semaphore_signal(self.semaphore);

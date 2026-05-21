@@ -27,7 +27,7 @@
 
 #import "MKCUMQTTDataManager.h"
 
-#import "MKCUDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCUMqttWifiSettingsModel.h"
 
@@ -274,7 +274,7 @@ mk_textSwitchCellDelegate>
 #pragma mark - note
 - (void)receiveUpdateEAPCerts:(NSNotification *)note {
     NSDictionary *user = note.userInfo;
-    if (!ValidDict(user) || !ValidStr(user[@"device_info"][@"mac"]) || ![[MKCUDeviceModeManager shared].macAddress isEqualToString:user[@"device_info"][@"mac"]]) {
+    if (!ValidDict(user) || !ValidStr(user[@"device_info"][@"mac"]) || ![[MKScannerDeviceModelManager shared].macAddress isEqualToString:user[@"device_info"][@"mac"]]) {
         return;
     }
     [[MKHudManager share] hide];

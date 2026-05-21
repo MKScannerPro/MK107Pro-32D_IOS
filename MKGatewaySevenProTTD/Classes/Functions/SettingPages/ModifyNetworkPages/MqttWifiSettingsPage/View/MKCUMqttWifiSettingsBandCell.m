@@ -1,12 +1,12 @@
 //
-//  MKCSMqttWifiSettingsBandCell.m
-//  MKGatewayMiniTwo_Example
+//  MKCUMqttWifiSettingsBandCell.m
+//  MKGatewaySevenProTTD_Example
 //
 //  Created by aa on 2024/11/01.
 //  Copyright © 2024 lovexiaoxia. All rights reserved.
 //
 
-#import "MKCSMqttWifiSettingsBandCell.h"
+#import "MKCUMqttWifiSettingsBandCell.h"
 
 #import "Masonry.h"
 
@@ -19,10 +19,10 @@ static CGFloat const offset_X = 15.f;
 static CGFloat const selectButtonWidth = 130.f;
 static CGFloat const selectButtonHeight = 30.f;
 
-@implementation MKCSMqttWifiSettingsBandCellModel
+@implementation MKCUMqttWifiSettingsBandCellModel
 @end
 
-@interface MKCSMqttWifiSettingsBandCell ()
+@interface MKCUMqttWifiSettingsBandCell ()
 
 @property (nonatomic, strong)UILabel *msgLabel;
 
@@ -34,12 +34,12 @@ static CGFloat const selectButtonHeight = 30.f;
 
 @end
 
-@implementation MKCSMqttWifiSettingsBandCell
+@implementation MKCUMqttWifiSettingsBandCell
 
-+ (MKCSMqttWifiSettingsBandCell *)initCellWithTableView:(UITableView *)tableView {
-    MKCSMqttWifiSettingsBandCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MKCSMqttWifiSettingsBandCellIdenty"];
++ (MKCUMqttWifiSettingsBandCell *)initCellWithTableView:(UITableView *)tableView {
+    MKCUMqttWifiSettingsBandCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MKCUMqttWifiSettingsBandCellIdenty"];
     if (!cell) {
-        cell = [[MKCSMqttWifiSettingsBandCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"MKCSMqttWifiSettingsBandCellIdenty"];
+        cell = [[MKCUMqttWifiSettingsBandCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"MKCUMqttWifiSettingsBandCellIdenty"];
     }
     return cell;
 }
@@ -95,17 +95,17 @@ static CGFloat const selectButtonHeight = 30.f;
     MKPickerView *pickView = [[MKPickerView alloc] init];
     [pickView showPickViewWithDataList:self.dataList selectedRow:row block:^(NSInteger currentRow) {
         [self.selectedButton setTitle:self.dataList[currentRow] forState:UIControlStateNormal];
-        if ([self.delegate respondsToSelector:@selector(cs_mqttWifiSettingsBandCell_countryChanged:)]) {
-            [self.delegate cs_mqttWifiSettingsBandCell_countryChanged:currentRow];
+        if ([self.delegate respondsToSelector:@selector(cu_mqttWifiSettingsBandCell_countryChanged:)]) {
+            [self.delegate cu_mqttWifiSettingsBandCell_countryChanged:currentRow];
         }
     }];
 }
 
 #pragma mark - setter
-- (void)setDataModel:(MKCSMqttWifiSettingsBandCellModel *)dataModel {
+- (void)setDataModel:(MKCUMqttWifiSettingsBandCellModel *)dataModel {
     _dataModel = nil;
     _dataModel = dataModel;
-    if (!_dataModel || ![_dataModel isKindOfClass:MKCSMqttWifiSettingsBandCellModel.class] || _dataModel.country >= self.dataList.count) {
+    if (!_dataModel || ![_dataModel isKindOfClass:MKCUMqttWifiSettingsBandCellModel.class] || _dataModel.country >= self.dataList.count) {
         return;
     }
     [self.selectedButton setTitle:self.dataList[_dataModel.country] forState:UIControlStateNormal];

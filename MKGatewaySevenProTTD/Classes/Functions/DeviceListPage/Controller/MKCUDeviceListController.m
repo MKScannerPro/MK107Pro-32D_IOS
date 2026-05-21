@@ -24,7 +24,10 @@
 
 #import "MKNetworkManager.h"
 
-#import "MKCUDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
+#import "MKScannerEasyShowView.h"
+#import "MKScannerAddDeviceView.h"
+
 #import "MKCUDeviceModel.h"
 
 #import "MKCUMQTTServerManager.h"
@@ -41,9 +44,7 @@
 
 #import "MKCUDeviceListModel.h"
 
-#import "MKCUAddDeviceView.h"
 #import "MKCUDeviceListCell.h"
-#import "MKCUEasyShowView.h"
 
 #import "MKCUServerForAppController.h"
 #import "MKCUScanPageController.h"
@@ -55,17 +56,17 @@ static NSTimeInterval const kRefreshInterval = 0.5f;
 @interface MKCUDeviceListController ()<UITableViewDelegate,
 UITableViewDataSource,
 MKCUDeviceListCellDelegate,
-MKCUDeviceModelDelegate>
+MKScannerDeviceModelDelegate>
 
 /// 没有添加设备的时候显示
-@property (nonatomic, strong)MKCUAddDeviceView *addView;
+@property (nonatomic, strong)MKScannerAddDeviceView *addView;
 
 /// 本地有设备的时候显示
 @property (nonatomic, strong)MKBaseTableView *tableView;
 
 @property (nonatomic, strong)UIView *footerView;
 
-@property (nonatomic, strong)MKCUEasyShowView *loadingView;
+@property (nonatomic, strong)MKScannerEasyShowView *loadingView;
 
 @property (nonatomic, strong)NSMutableArray *dataList;
 
@@ -120,18 +121,18 @@ MKCUDeviceModelDelegate>
         return;
     }
     MKCUDeviceListModel *deviceModel = self.dataList[indexPath.row];
-    if (deviceModel.onLineState != MKCUDeviceModelStateOnline) {
+    if (deviceModel.onLineState != MKScannerDeviceModelStateOnline) {
         [self.view showCentralToast:@"Device is off-line!"];
         return;
     }
     [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
     [MKCUMQTTInterface cu_readDeviceInfoWithMacAddress:deviceModel.macAddress topic:[deviceModel currentSubscribedTopic] sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
-        [[MKCUDeviceModeManager shared] addDeviceModel:deviceModel];
+        [[MKScannerDeviceModelManager shared] addDeviceModel:deviceModel];
         NSString *firmware = returnData[@"data"][@"firmware_version"];
         firmware = [firmware stringByReplacingOccurrencesOfString:@"V" withString:@""];
         firmware = [firmware stringByReplacingOccurrencesOfString:@"." withString:@""];
-        [MKCUDeviceModeManager shared].isV2 = ([firmware integerValue] >= 200);
+        [MKScannerDeviceModelManager shared].isV2 = ([firmware integerValue] >= 200);
         MKCUDeviceDataController *vc = [[MKCUDeviceDataController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
     } failedBlock:^(NSError * _Nonnull error) {
@@ -184,11 +185,11 @@ MKCUDeviceModelDelegate>
     [alertView showAlertWithTitle:@"Remove Device" message:msg notificationName:@"mk_cu_needDismissAlert"];
 }
 
-#pragma mark - MKCUDeviceModelDelegate
+#pragma mark - MKScannerDeviceModelDelegate
 /// 当前设备离线
 /// @param deviceID 当前设备的deviceID
-- (void)cu_deviceOfflineWithMacAddress:(NSString *)macAddress {
-    [self deviceModelOnlineStateChanged:MKCUDeviceModelStateOffline macAddress:macAddress];
+- (void)mk_scanner_deviceOfflineWithMacAddress:(NSString *)macAddress {
+    [self deviceModelOnlineStateChanged:MKScannerDeviceModelStateOffline macAddress:macAddress];
 }
 
 #pragma mark - note
@@ -248,7 +249,7 @@ MKCUDeviceModelDelegate>
     if (!ValidDict(user) || !ValidStr(user[@"macAddress"]) || self.dataList.count == 0) {
         return;
     }
-    [self deviceModelOnlineStateChanged:MKCUDeviceModelStateOnline macAddress:user[@"macAddress"]];
+    [self deviceModelOnlineStateChanged:MKScannerDeviceModelStateOnline macAddress:user[@"macAddress"]];
 }
 
 - (void)receiveDeviceNetworkState:(NSNotification *)note {
@@ -259,7 +260,7 @@ MKCUDeviceModelDelegate>
     for (NSInteger i = 0; i < self.dataList.count; i ++) {
         MKCUDeviceListModel *deviceModel = self.dataList[i];
         if ([deviceModel.macAddress isEqualToString:user[@"macAddress"]]) {
-            deviceModel.onLineState = MKCUDeviceModelStateOnline;
+            deviceModel.onLineState = MKScannerDeviceModelStateOnline;
             [deviceModel startStateMonitoringTimer];
             deviceModel.wifiLevel = [user[@"data"][@"wifi_rssi"] integerValue];
             break;
@@ -339,7 +340,7 @@ MKCUDeviceModelDelegate>
             model.publishedTopic = user[@"publishedTopic"];
             model.lwtStatus = [user[@"lwtStatus"] boolValue];
             model.lwtTopic = user[@"lwtTopic"];
-            model.onLineState = MKCUDeviceModelStateOffline;
+            model.onLineState = MKScannerDeviceModelStateOffline;
             [subTopicList addObject:[model currentPublishedTopic]];
             if (model.lwtStatus) {
                 //如果用户打开了遗嘱功能，则订阅topic
@@ -403,7 +404,7 @@ MKCUDeviceModelDelegate>
     for (NSInteger i = 0; i < self.dataList.count; i ++) {
         MKCUDeviceListModel *deviceModel = self.dataList[i];
         if ([deviceModel.macAddress isEqualToString:macAddress]) {
-            deviceModel.onLineState = MKCUDeviceModelStateOffline;
+            deviceModel.onLineState = MKScannerDeviceModelStateOffline;
             break;
         }
     }
@@ -423,7 +424,7 @@ MKCUDeviceModelDelegate>
     for (NSInteger i = 0; i < self.dataList.count; i ++) {
         MKCUDeviceListModel *deviceModel = self.dataList[i];
         if ([deviceModel.macAddress isEqualToString:macAddress]) {
-            deviceModel.onLineState = MKCUDeviceModelStateOffline;
+            deviceModel.onLineState = MKScannerDeviceModelStateOffline;
             [unSubTopicList addObject:[deviceModel currentPublishedTopic]];
             if (deviceModel.lwtStatus) {
                 [unSubTopicList addObject:deviceModel.lwtTopic];
@@ -550,12 +551,12 @@ MKCUDeviceModelDelegate>
     [[MKCUMQTTDataManager shared] subscriptions:topicList];
 }
 
-- (void)deviceModelOnlineStateChanged:(MKCUDeviceModelState)state macAddress:(NSString *)macAddress {
+- (void)deviceModelOnlineStateChanged:(MKScannerDeviceModelState)state macAddress:(NSString *)macAddress {
     for (NSInteger i = 0; i < self.dataList.count; i ++) {
         MKCUDeviceListModel *deviceModel = self.dataList[i];
         if ([deviceModel.macAddress isEqualToString:macAddress]) {
             deviceModel.onLineState = state;
-            if (state == MKCUDeviceModelStateOnline) {
+            if (state == MKScannerDeviceModelStateOnline) {
                 //在线状态开启监听
                 [deviceModel startStateMonitoringTimer];
             }
@@ -717,16 +718,16 @@ MKCUDeviceModelDelegate>
     return _tableView;
 }
 
-- (MKCUAddDeviceView *)addView {
+- (MKScannerAddDeviceView *)addView {
     if (!_addView) {
-        _addView = [[MKCUAddDeviceView alloc] init];
+        _addView = [[MKScannerAddDeviceView alloc] init];
     }
     return _addView;
 }
 
-- (MKCUEasyShowView *)loadingView {
+- (MKScannerEasyShowView *)loadingView {
     if (!_loadingView) {
-        _loadingView = [[MKCUEasyShowView alloc] init];
+        _loadingView = [[MKScannerEasyShowView alloc] init];
     }
     return _loadingView;
 }

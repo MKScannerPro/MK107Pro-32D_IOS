@@ -24,25 +24,35 @@
 #import "MKTableSectionLineHeader.h"
 #import "MKAlertView.h"
 
-#import "MKCUDeviceDatabaseManager.h"
+#import "MKScannerDeviceModelManager.h"
+#import "MKScannerDeviceModelManager.h"
+#import "MKScannerDeviceInfoController.h"
+#import "MKScannerBeaconController.h"
+#import "MKScannerCommunicateController.h"
+#import "MKScannerDataReportController.h"
+#import "MKScannerNetworkStatusController.h"
+#import "MKScannerSystemTimeController.h"
+#import "MKScannerReconnectTimeController.h"
+#import "MKScannerOTAController.h"
+#import "MKScannerResetByButtonController.h"
 
-#import "MKCUDeviceModeManager.h"
+#import "MKCUDeviceDatabaseManager.h"
 
 #import "MKCUMQTTInterface.h"
 
 #import "MKCUIndicatorSettingsController.h"
-#import "MKCUNetworkStatusController.h"
-#import "MKCUReconnectTimeController.h"
-#import "MKCUCommunicateController.h"
-#import "MKCUDataReportController.h"
-#import "MKCUSystemTimeController.h"
-#import "MKCUResetByButtonController.h"
-#import "MKCUOTAController.h"
 #import "MKCUMqttParamsListController.h"
-#import "MKCUDeviceInfoController.h"
-#import "MKCUAdvBeaconController.h"
 
 #import "MKCUSettingModel.h"
+#import "MKCUDeviceInfoModel.h"
+#import "MKCUAdvBeaconModel.h"
+#import "MKCUCommunicateModel.h"
+#import "MKCUDataReportModel.h"
+#import "MKCUNetworkStatusModel.h"
+#import "MKCUSystemTimeModel.h"
+#import "MKCUReconnectTimeModel.h"
+#import "MKCUOTAPageModel.h"
+#import "MKCUResetByButtonModel.h"
 
 @interface MKCUSettingController ()<UITableViewDelegate,
 UITableViewDataSource>
@@ -107,49 +117,58 @@ UITableViewDataSource>
     }
     if (indexPath.section == 0 && indexPath.row == 1) {
         //Network status report interval
-        MKCUNetworkStatusController *vc = [[MKCUNetworkStatusController alloc] init];
+        MKCUNetworkStatusModel *model = [[MKCUNetworkStatusModel alloc] init];
+        MKScannerNetworkStatusController *vc = [[MKScannerNetworkStatusController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 2) {
         //Reconnect timeout
-        MKCUReconnectTimeController *vc = [[MKCUReconnectTimeController alloc] init];
+        MKCUReconnectTimeModel *model = [[MKCUReconnectTimeModel alloc] init];
+        MKScannerReconnectTimeController *vc = [[MKScannerReconnectTimeController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 3) {
         //Communicate timeout
-        MKCUCommunicateController *vc = [[MKCUCommunicateController alloc] init];
+        MKCUCommunicateModel *model = [[MKCUCommunicateModel alloc] init];
+        MKScannerCommunicateController *vc = [[MKScannerCommunicateController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 4) {
         //System time
-        MKCUSystemTimeController *vc = [[MKCUSystemTimeController alloc] init];
+        MKCUSystemTimeModel *model = [[MKCUSystemTimeModel alloc] init];
+        MKScannerSystemTimeController *vc = [[MKScannerSystemTimeController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 5) {
         //Advertise iBeacon
-        MKCUAdvBeaconController *vc = [[MKCUAdvBeaconController alloc] init];
+        MKCUAdvBeaconModel *model = [[MKCUAdvBeaconModel alloc] init];
+        model.isV2 = NO;
+        MKScannerBeaconController *vc = [[MKScannerBeaconController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 6) {
         //Reset device by button
-        MKCUResetByButtonController *vc = [[MKCUResetByButtonController alloc] init];
+        MKCUResetByButtonModel *model = [[MKCUResetByButtonModel alloc] init];
+        MKScannerResetByButtonController *vc = [[MKScannerResetByButtonController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 7) {
         //Data report timout
-        MKCUDataReportController *vc = [[MKCUDataReportController alloc] init];
+        MKCUDataReportModel *model = [[MKCUDataReportModel alloc] init];
+        MKScannerDataReportController *vc = [[MKScannerDataReportController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 2 && indexPath.row == 0) {
         //OTA
-        MKCUOTAController *vc = [[MKCUOTAController alloc] init];
+        MKCUOTAPageModel *model = [[MKCUOTAPageModel alloc] init];
+        MKScannerOTAController *vc = [[MKScannerOTAController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -161,7 +180,8 @@ UITableViewDataSource>
     }
     if (indexPath.section == 2 && indexPath.row == 2) {
         //Device information
-        MKCUDeviceInfoController *vc = [[MKCUDeviceInfoController alloc] init];
+        MKCUDeviceInfoModel *model = [[MKCUDeviceInfoModel alloc] init];
+        MKScannerDeviceInfoController *vc = [[MKScannerDeviceInfoController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -264,8 +284,8 @@ UITableViewDataSource>
         @strongify(self);
         [self saveDeviceLocalName];
     }];
-    self.localNameAsciiStr = SafeStr([MKCUDeviceModeManager shared].deviceName);
-    MKAlertViewTextField *textField = [[MKAlertViewTextField alloc] initWithTextValue:SafeStr([MKCUDeviceModeManager shared].deviceName)
+    self.localNameAsciiStr = SafeStr([MKScannerDeviceModelManager shared].deviceName);
+    MKAlertViewTextField *textField = [[MKAlertViewTextField alloc] initWithTextValue:SafeStr([MKScannerDeviceModelManager shared].deviceName)
                                                                           placeholder:@"1-20 characters"
                                                                         textFieldType:mk_normal
                                                                             maxLength:20
@@ -289,13 +309,13 @@ UITableViewDataSource>
     }
     [[MKHudManager share] showHUDWithTitle:@"Save..." inView:self.view isPenetration:NO];
     [MKCUDeviceDatabaseManager updateLocalName:self.localNameAsciiStr
-                                    macAddress:[MKCUDeviceModeManager shared].macAddress
+                                    macAddress:[MKScannerDeviceModelManager shared].macAddress
                                       sucBlock:^{
         [[MKHudManager share] hide];
         [[NSNotificationCenter defaultCenter] postNotificationName:@"mk_cu_deviceNameChangedNotification"
                                                             object:nil
                                                           userInfo:@{
-                                                              @"macAddress":[MKCUDeviceModeManager shared].macAddress,
+                                                              @"macAddress":[MKScannerDeviceModelManager shared].macAddress,
                                                               @"deviceName":self.localNameAsciiStr
                                                           }];
     }
@@ -323,7 +343,7 @@ UITableViewDataSource>
 #pragma mark - 设备复位
 - (void)resetDevice {
     [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
-    [MKCUMQTTInterface cu_resetDeviceWithMacAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCUMQTTInterface cu_resetDeviceWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         [self removeDevice];
     } failedBlock:^(NSError * _Nonnull error) {
@@ -334,11 +354,11 @@ UITableViewDataSource>
 
 - (void)removeDevice {
     [[MKHudManager share] showHUDWithTitle:@"Delete..." inView:self.view isPenetration:NO];
-    [MKCUDeviceDatabaseManager deleteDeviceWithMacAddress:[MKCUDeviceModeManager shared].macAddress sucBlock:^{
+    [MKCUDeviceDatabaseManager deleteDeviceWithMacAddress:[MKScannerDeviceModelManager shared].macAddress sucBlock:^{
         [[MKHudManager share] hide];
         [[NSNotificationCenter defaultCenter] postNotificationName:@"mk_cu_deleteDeviceNotification"
                                                             object:nil
-                                                          userInfo:@{@"macAddress":[MKCUDeviceModeManager shared].macAddress}];
+                                                          userInfo:@{@"macAddress":[MKScannerDeviceModelManager shared].macAddress}];
         [self popToViewControllerWithClassName:@"MKCUDeviceListController"];
     } failedBlock:^(NSError * _Nonnull error) {
         [[MKHudManager share] hide];
@@ -349,7 +369,7 @@ UITableViewDataSource>
 #pragma mark - 设备重启
 - (void)rebootDevice {
     [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
-    [MKCUMQTTInterface cu_rebootDeviceWithMacAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCUMQTTInterface cu_rebootDeviceWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         [self.view showCentralToast:@"Success!"];
     } failedBlock:^(NSError * _Nonnull error) {
@@ -361,7 +381,7 @@ UITableViewDataSource>
 #pragma mark - 插座开关控制状态
 - (void)configOutputSwitch:(BOOL)isOn {
     [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
-    [MKCUMQTTInterface cu_configOutputSwitch:isOn macAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCUMQTTInterface cu_configOutputSwitch:isOn macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         [self.view showCentralToast:@"Success!"];
         self.dataModel.output = isOn;
@@ -378,7 +398,7 @@ UITableViewDataSource>
 
 - (void)configOutputControlByButton:(BOOL)isOn {
     [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
-    [MKCUMQTTInterface cu_configOutputControlByButton:isOn macAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCUMQTTInterface cu_configOutputControlByButton:isOn macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         [self.view showCentralToast:@"Success!"];
         self.dataModel.outputByButton = isOn;

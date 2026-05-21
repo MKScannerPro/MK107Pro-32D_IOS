@@ -1,6 +1,6 @@
 //
-//  MKCSMqttWifiSettingsBandCell.h
-//  MKGatewayMiniTwo_Example
+//  MKCUMqttWifiSettingsBandCell.h
+//  MKGatewaySevenProTTD_Example
 //
 //  Created by aa on 2024/11/01.
 //  Copyright © 2024 lovexiaoxia. All rights reserved.
@@ -10,25 +10,25 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCSMqttWifiSettingsBandCellModel : NSObject
+@interface MKCUMqttWifiSettingsBandCellModel : NSObject
 
 @property (nonatomic, assign)NSInteger country;
 
 @end
 
-@protocol MKCSMqttWifiSettingsBandCellDelegate <NSObject>
+@protocol MKCUMqttWifiSettingsBandCellDelegate <NSObject>
 
-- (void)cs_mqttWifiSettingsBandCell_countryChanged:(NSInteger)country;
+- (void)cu_mqttWifiSettingsBandCell_countryChanged:(NSInteger)country;
 
 @end
 
-@interface MKCSMqttWifiSettingsBandCell : MKBaseCell
+@interface MKCUMqttWifiSettingsBandCell : MKBaseCell
 
-@property (nonatomic, strong)MKCSMqttWifiSettingsBandCellModel *dataModel;
+@property (nonatomic, strong)MKCUMqttWifiSettingsBandCellModel *dataModel;
 
-@property (nonatomic, weak)id <MKCSMqttWifiSettingsBandCellDelegate>delegate;
+@property (nonatomic, weak)id <MKCUMqttWifiSettingsBandCellDelegate>delegate;
 
-+ (MKCSMqttWifiSettingsBandCell *)initCellWithTableView:(UITableView *)tableView;
++ (MKCUMqttWifiSettingsBandCell *)initCellWithTableView:(UITableView *)tableView;
 
 @end
 

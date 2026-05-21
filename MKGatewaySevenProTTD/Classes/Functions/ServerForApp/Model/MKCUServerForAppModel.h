@@ -8,12 +8,13 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKScannerExcelProtocol.h"
+
 #import "MKCUServerConfigDefines.h"
-#import "MKCUExcelProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCUServerForAppModel : NSObject<MKCUServerParamsProtocol,MKCUExcelAppProtocol>
+@interface MKCUServerForAppModel : NSObject<MKScannerExcelAppProtocol,MKCUServerParamsProtocol>
 
 @property (nonatomic, copy)NSString *host;
 

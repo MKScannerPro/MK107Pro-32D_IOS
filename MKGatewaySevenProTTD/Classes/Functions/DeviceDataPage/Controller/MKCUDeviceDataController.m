@@ -23,7 +23,7 @@
 #import "MKCUMQTTDataManager.h"
 #import "MKCUMQTTInterface.h"
 
-#import "MKCUDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 #import "MKCUDeviceModel.h"
 
 #import "MKCUDeviceDataPageHeaderView.h"
@@ -31,20 +31,13 @@
 
 #import "MKCUSettingController.h"
 #import "MKCUSettingForV2Controller.h"
+
 #import "MKCUUploadOptionController.h"
 #import "MKCUUploadOptionV2Controller.h"
+
 #import "MKCUManageBleDevicesController.h"
 #import "MKCUManageBleDevicesV2Controller.h"
-#import "MKCUNormalConnectedController.h"
-#import "MKCUBXPButtonController.h"
-#import "MKCUBXPButtonV2Controller.h"
-#import "MKCUBXPButtonCRController.h"
-#import "MKCUBXPCController.h"
-#import "MKCUBXPDController.h"
-#import "MKCUBXPTController.h"
-#import "MKCUBXPSController.h"
-#import "MKCUPirController.h"
-#import "MKCUTofController.h"
+#import "MKCUBleDevicesPageAdopter.h"
 
 static NSTimeInterval const kRefreshInterval = 0.5f;
 
@@ -72,7 +65,7 @@ MKCUReceiveDeviceDatasDelegate>
 
 - (void)dealloc {
     NSLog(@"MKCUDeviceDataController销毁");
-    [MKCUDeviceModeManager sharedDealloc];
+    [MKScannerDeviceModelManager sharedDealloc];
     [[NSNotificationCenter defaultCenter] removeObserver:self];
     //移除runloop的监听
     CFRunLoopRemoveObserver(CFRunLoopGetCurrent(), self.observerRef, kCFRunLoopCommonModes);
@@ -105,7 +98,7 @@ MKCUReceiveDeviceDatasDelegate>
 
 #pragma mark - super method
 - (void)rightButtonMethod {
-    if ([MKCUDeviceModeManager shared].isV2) {
+    if ([MKScannerDeviceModelManager shared].isV2) {
         MKCUSettingForV2Controller *vc = [[MKCUSettingForV2Controller alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
@@ -138,7 +131,7 @@ MKCUReceiveDeviceDatasDelegate>
 #pragma mark - MKCUDeviceDataPageHeaderViewDelegate
 
 - (void)cu_updateLoadButtonAction {
-    if ([MKCUDeviceModeManager shared].isV2) {
+    if ([MKScannerDeviceModelManager shared].isV2) {
         MKCUUploadOptionV2Controller *vc = [[MKCUUploadOptionV2Controller alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
@@ -150,8 +143,8 @@ MKCUReceiveDeviceDatasDelegate>
 - (void)cu_scannerStatusChanged:(BOOL)isOn {
     [[MKHudManager share] showHUDWithTitle:@"Config..." inView:self.view isPenetration:NO];
     [MKCUMQTTInterface cu_configScanSwitchStatus:isOn
-                                      macAddress:[MKCUDeviceModeManager shared].macAddress
-                                           topic:[MKCUDeviceModeManager shared].subscribedTopic
+                                      macAddress:[MKScannerDeviceModelManager shared].macAddress
+                                           topic:[MKScannerDeviceModelManager shared].subscribedTopic
                                         sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         self.headerModel.isOn = isOn;
@@ -165,8 +158,8 @@ MKCUReceiveDeviceDatasDelegate>
 
 - (void)cu_manageBleDeviceAction {
     [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
-    [MKCUMQTTInterface cu_readGatewayBleConnectStatusWithMacAddress:[MKCUDeviceModeManager shared].macAddress
-                                                              topic:[MKCUDeviceModeManager shared].subscribedTopic
+    [MKCUMQTTInterface cu_readGatewayBleConnectStatusWithMacAddress:[MKScannerDeviceModelManager shared].macAddress
+                                                              topic:[MKScannerDeviceModelManager shared].subscribedTopic
                                                            sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         NSArray *deviceList = returnData[@"data"][@"ble_conn_list"];
@@ -177,7 +170,7 @@ MKCUReceiveDeviceDatasDelegate>
             return;
         }
         //网关没有连接设备
-        if ([MKCUDeviceModeManager shared].isV2) {
+        if ([MKScannerDeviceModelManager shared].isV2) {
             MKCUManageBleDevicesV2Controller *vc = [[MKCUManageBleDevicesV2Controller alloc] init];
             [self.navigationController pushViewController:vc animated:YES];
             return;
@@ -193,7 +186,7 @@ MKCUReceiveDeviceDatasDelegate>
 
 #pragma mark - MKCUReceiveDeviceDatasDelegate
 - (void)mk_cu_receiveDeviceDatas:(NSDictionary *)data {
-    if (!ValidDict(data) || !ValidStr(data[@"device_info"][@"mac"]) || ![[MKCUDeviceModeManager shared].macAddress isEqualToString:data[@"device_info"][@"mac"]]) {
+    if (!ValidDict(data) || !ValidStr(data[@"device_info"][@"mac"]) || ![[MKScannerDeviceModelManager shared].macAddress isEqualToString:data[@"device_info"][@"mac"]]) {
         return;
     }
     NSArray *tempList = data[@"data"];
@@ -230,7 +223,7 @@ MKCUReceiveDeviceDatasDelegate>
 
 - (void)receiveDeviceNameChanged:(NSNotification *)note {
     NSDictionary *user = note.userInfo;
-    if (!ValidDict(user) || !ValidStr(user[@"macAddress"]) || ![[MKCUDeviceModeManager shared].macAddress isEqualToString:user[@"macAddress"]]) {
+    if (!ValidDict(user) || !ValidStr(user[@"macAddress"]) || ![[MKScannerDeviceModelManager shared].macAddress isEqualToString:user[@"macAddress"]]) {
         return;
     }
     self.defaultTitle = user[@"deviceName"];
@@ -239,8 +232,8 @@ MKCUReceiveDeviceDatasDelegate>
 #pragma mark - interface
 - (void)readDataFromServer {
     [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
-    [MKCUMQTTInterface cu_readScanSwitchStatusWithMacAddress:[MKCUDeviceModeManager shared].macAddress
-                                                       topic:[MKCUDeviceModeManager shared].subscribedTopic
+    [MKCUMQTTInterface cu_readScanSwitchStatusWithMacAddress:[MKScannerDeviceModelManager shared].macAddress
+                                                       topic:[MKScannerDeviceModelManager shared].subscribedTopic
                                                     sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         self.headerModel.isOn = ([returnData[@"data"][@"scan_switch"] integerValue] == 1);
@@ -254,141 +247,68 @@ MKCUReceiveDeviceDatasDelegate>
 }
 
 - (void)readConnectedDeviceInfoWithBleMac:(NSString *)bleMac type:(NSInteger)type {
+    MKCUManageBleDevicesType devicesType = MKCUManageBleDevicesTypeBXPBD;
     if (type == 0) {
         //通用链接
-        [[MKHudManager share] showHUDWithTitle:@"Connecting..." inView:self.view isPenetration:NO];
-        [MKCUMQTTInterface cu_readNormalConnectedDeviceInfoWithBleMacAddress:bleMac macAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
-            [[MKHudManager share] hide];
-            MKCUNormalConnectedController *vc = [[MKCUNormalConnectedController alloc] init];
-            vc.deviceBleInfo = returnData;
-            [self.navigationController pushViewController:vc animated:YES];
-        } failedBlock:^(NSError * _Nonnull error) {
-            [[MKHudManager share] hide];
-            [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-        }];
-        return;
-    }
-    if (type == 1) {
+        devicesType = MKCUManageBleDevicesTypeOther;
+    } else if (type == 1) {
         //BXP-B-D
-        [[MKHudManager share] showHUDWithTitle:@"Connecting..." inView:self.view isPenetration:NO];
-        [MKCUMQTTInterface cu_readBXPButtonConnectedDeviceInfoWithBleMacAddress:bleMac macAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
-            [[MKHudManager share] hide];
-            
-            if ([MKCUDeviceModeManager shared].isV2) {
-                //V2
-                MKCUBXPButtonV2Controller *vc = [[MKCUBXPButtonV2Controller alloc] init];
-                vc.deviceBleInfo = returnData;
-                [self.navigationController pushViewController:vc animated:YES];
-                return;
-            }
-            
-            MKCUBXPButtonController *vc = [[MKCUBXPButtonController alloc] init];
-            vc.deviceBleInfo = returnData;
-            [self.navigationController pushViewController:vc animated:YES];
-        } failedBlock:^(NSError * _Nonnull error) {
-            [[MKHudManager share] hide];
-            [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-        }];
-        return;
-    }
-    if (type == 2) {
+        devicesType = MKCUManageBleDevicesTypeBXPBD;
+    } else if (type == 2) {
         //BXP-B-CR
-        [[MKHudManager share] showHUDWithTitle:@"Connecting..." inView:self.view isPenetration:NO];
-        [MKCUMQTTInterface cu_readBXPButtonCRConnectedDeviceInfoWithBleMacAddress:bleMac macAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
-            [[MKHudManager share] hide];
-            MKCUBXPButtonCRController *vc = [[MKCUBXPButtonCRController alloc] init];
-            vc.deviceBleInfo = returnData;
-            [self.navigationController pushViewController:vc animated:YES];
-        } failedBlock:^(NSError * _Nonnull error) {
-            [[MKHudManager share] hide];
-            [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-        }];
-        return;
-    }
-    if (type == 3) {
+        devicesType = MKCUManageBleDevicesTypeBXPBCR;
+    } else if (type == 3) {
         //BXP-C
-        [[MKHudManager share] showHUDWithTitle:@"Connecting..." inView:self.view isPenetration:NO];
-        [MKCUMQTTInterface cu_readBXPCConnectedDeviceInfoWithBleMacAddress:bleMac macAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
-            [[MKHudManager share] hide];
-            MKCUBXPCController *vc = [[MKCUBXPCController alloc] init];
-            vc.deviceBleInfo = returnData;
-            [self.navigationController pushViewController:vc animated:YES];
-        } failedBlock:^(NSError * _Nonnull error) {
-            [[MKHudManager share] hide];
-            [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-        }];
-        return;
-    }
-    if (type == 4) {
+        devicesType = MKCUManageBleDevicesTypeBXPC;
+    } else if (type == 4) {
         //BXP-D
-        [[MKHudManager share] showHUDWithTitle:@"Connecting..." inView:self.view isPenetration:NO];
-        [MKCUMQTTInterface cu_readBXPDConnectedDeviceInfoWithBleMacAddress:bleMac macAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
-            [[MKHudManager share] hide];
-            MKCUBXPDController *vc = [[MKCUBXPDController alloc] init];
-            vc.deviceBleInfo = returnData;
-            [self.navigationController pushViewController:vc animated:YES];
-        } failedBlock:^(NSError * _Nonnull error) {
-            [[MKHudManager share] hide];
-            [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-        }];
-        return;
-    }
-    if (type == 5) {
+        devicesType = MKCUManageBleDevicesTypeBXPD;
+    } else if (type == 5) {
         //BXP-T
-        [[MKHudManager share] showHUDWithTitle:@"Connecting..." inView:self.view isPenetration:NO];
-        [MKCUMQTTInterface cu_readBXPTConnectedDeviceInfoWithBleMacAddress:bleMac macAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
-            [[MKHudManager share] hide];
-            MKCUBXPTController *vc = [[MKCUBXPTController alloc] init];
-            vc.deviceBleInfo = returnData;
-            [self.navigationController pushViewController:vc animated:YES];
-        } failedBlock:^(NSError * _Nonnull error) {
-            [[MKHudManager share] hide];
-            [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-        }];
-        return;
-    }
-    if (type == 6) {
+        devicesType = MKCUManageBleDevicesTypeBXPT;
+    } else if (type == 6) {
         //BXP-S
-        [[MKHudManager share] showHUDWithTitle:@"Connecting..." inView:self.view isPenetration:NO];
-        [MKCUMQTTInterface cu_readBXPSConnectedDeviceInfoWithBleMacAddress:bleMac macAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
-            [[MKHudManager share] hide];
-            MKCUBXPSController *vc = [[MKCUBXPSController alloc] init];
-            vc.deviceBleInfo = returnData;
-            [self.navigationController pushViewController:vc animated:YES];
-        } failedBlock:^(NSError * _Nonnull error) {
-            [[MKHudManager share] hide];
-            [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-        }];
-        return;
-    }
-    if (type == 7) {
+        devicesType = MKCUManageBleDevicesTypeBXPS;
+    } else if (type == 7) {
         //MK Pir
-        [[MKHudManager share] showHUDWithTitle:@"Connecting..." inView:self.view isPenetration:NO];
-        [MKCUMQTTInterface cu_readMKPirConnectedDeviceInfoWithBleMacAddress:bleMac macAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
-            [[MKHudManager share] hide];
-            MKCUPirController *vc = [[MKCUPirController alloc] init];
-            vc.deviceBleInfo = returnData;
-            [self.navigationController pushViewController:vc animated:YES];
-        } failedBlock:^(NSError * _Nonnull error) {
-            [[MKHudManager share] hide];
-            [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-        }];
-        return;
-    }
-    if (type == 8) {
+        devicesType = MKCUManageBleDevicesTypePIR;
+    } else if (type == 8) {
         //MK Tof
-        [[MKHudManager share] showHUDWithTitle:@"Connecting..." inView:self.view isPenetration:NO];
-        [MKCUMQTTInterface cu_readMKTofConnectedDeviceInfoWithBleMacAddress:bleMac macAddress:[MKCUDeviceModeManager shared].macAddress topic:[MKCUDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
-            [[MKHudManager share] hide];
-            MKCUTofController *vc = [[MKCUTofController alloc] init];
-            vc.deviceBleInfo = returnData;
-            [self.navigationController pushViewController:vc animated:YES];
-        } failedBlock:^(NSError * _Nonnull error) {
-            [[MKHudManager share] hide];
-            [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-        }];
-        return;
+        devicesType = MKCUManageBleDevicesTypeTOF;
     }
+    [MKCUBleDevicesPageAdopter readConnectedDeviceInfoWithBleMac:bleMac
+                                                            type:devicesType
+                                                        sucBlock:^{
+        [[MKHudManager share] hide];
+        [self pusPageWithType:devicesType];
+    }
+                                                     failedBlock:^(NSError * _Nonnull error) {
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
+    }];
+}
+
+- (void)pusPageWithType:(MKCUManageBleDevicesType)type {
+    UIViewController *vc = [MKCUBleDevicesPageAdopter loadBXPBDPage];
+    if (type == MKCUManageBleDevicesTypeBXPBCR) {
+        vc = [MKCUBleDevicesPageAdopter loadBXPBCRPage];
+    } else if (type == MKCUManageBleDevicesTypeBXPC) {
+        vc = [MKCUBleDevicesPageAdopter loadBXPCPage];
+    } else if (type == MKCUManageBleDevicesTypeBXPD) {
+        vc = [MKCUBleDevicesPageAdopter loadBXPDPage];
+    } else if (type == MKCUManageBleDevicesTypeBXPT) {
+        vc = [MKCUBleDevicesPageAdopter loadBXPTPage];
+    } else if (type == MKCUManageBleDevicesTypeBXPS) {
+        vc = [MKCUBleDevicesPageAdopter loadBXPSPage];
+    } else if (type == MKCUManageBleDevicesTypePIR) {
+        vc = [MKCUBleDevicesPageAdopter loadMKPirPage];
+    } else if (type == MKCUManageBleDevicesTypeTOF) {
+        vc = [MKCUBleDevicesPageAdopter loadMKTofPage];
+    } else if (type == MKCUManageBleDevicesTypeOther) {
+        vc = [MKCUBleDevicesPageAdopter loadNormalConnectedPage];
+    }
+    
+    [self.navigationController pushViewController:vc animated:YES];
 }
 
 #pragma mark - private method
@@ -443,7 +363,7 @@ MKCUReceiveDeviceDatasDelegate>
 
 #pragma mark - UI
 - (void)loadSubViews {
-    self.defaultTitle = [MKCUDeviceModeManager shared].deviceName;
+    self.defaultTitle = [MKScannerDeviceModelManager shared].deviceName;
     [self.rightButton setImage:LOADICON(@"MKGatewaySevenProTTD", @"MKCUDeviceDataController", @"cu_moreIcon.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {

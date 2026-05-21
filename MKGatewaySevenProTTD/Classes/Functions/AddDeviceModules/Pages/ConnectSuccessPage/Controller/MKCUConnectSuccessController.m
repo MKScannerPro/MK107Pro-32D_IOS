@@ -80,7 +80,7 @@
         deviceModel.macAddress = self.deviceModel.macAddress;
         deviceModel.lwtStatus = self.deviceModel.lwtStatus;
         deviceModel.lwtTopic = self.deviceModel.lwtTopic;
-        deviceModel.onLineState = MKCUDeviceModelStateOnline;
+        deviceModel.onLineState = MKScannerDeviceModelStateOnline;
         
         [[NSNotificationCenter defaultCenter] postNotificationName:@"mk_cu_addNewDeviceSuccessNotification"
                                                             object:nil
