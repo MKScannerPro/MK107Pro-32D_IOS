@@ -350,8 +350,6 @@ typedef NS_ENUM(NSInteger, mk_cu_filterByNanoBeaconAdvType) {
 
 @protocol cu_advertiseBeaconV2Protocol <cu_advertiseBeaconProtocol>
 
-@property (nonatomic, assign)NSInteger rssi1M;
-
 @property (nonatomic, assign)BOOL connectable;
 
 @end

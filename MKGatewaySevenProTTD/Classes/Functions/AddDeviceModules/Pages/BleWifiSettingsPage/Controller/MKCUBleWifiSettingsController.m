@@ -270,7 +270,8 @@ MKScannerBleNearbyWifiControllerDelegate>
 }
 
 - (void)cu_networkSsidSettingsCell_buttonPressed {
-    MKScannerBleNearbyWifiController *vc = [[MKScannerBleNearbyWifiController alloc] init];
+    MKCUNearbyWifiModel *model = [[MKCUNearbyWifiModel alloc] init];
+    MKScannerBleNearbyWifiController *vc = [[MKScannerBleNearbyWifiController alloc] initWithProtocol:model];
     vc.delegate = self;
     [self.navigationController pushViewController:vc animated:YES];
 }
