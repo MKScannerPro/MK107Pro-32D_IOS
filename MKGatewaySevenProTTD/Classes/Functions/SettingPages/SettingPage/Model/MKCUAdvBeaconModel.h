@@ -14,8 +14,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MKCUAdvBeaconModel : NSObject<MKScannerBeaconProtocol>
 
-/// 是否是V2版本固件
-@property (nonatomic, assign)BOOL isV2;
+/// 是否支持connectable功能
+@property (nonatomic, assign)BOOL supportConnectable;
+
+/// 是否支持rssi1m功能
+@property (nonatomic, assign)BOOL supportRssi1m;
 
 @property (nonatomic, assign)BOOL advertise;
 
@@ -52,10 +55,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// V2版本固件支持
 @property (nonatomic, assign)BOOL connectable;
-
-- (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
-
-- (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
 @end
 

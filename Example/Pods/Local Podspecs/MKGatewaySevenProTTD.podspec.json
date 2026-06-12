@@ -32,13 +32,15 @@
     ],
     "MKCustomUIModule": [
 
+    ],
+    "MKScannerCommonModule": [
+
     ]
   },
   "subspecs": [
     {
       "name": "Target",
       "source_files": "MKGatewaySevenProTTD/Classes/Target/**/*.{h,m}",
-      "preserve_paths": "MKGatewaySevenProTTD/Classes/Target/**/*",
       "dependencies": {
         "MKGatewaySevenProTTD/Functions": [
 
@@ -48,7 +50,6 @@
     {
       "name": "CTMediator",
       "source_files": "MKGatewaySevenProTTD/Classes/CTMediator/**/*.{h,m}",
-      "preserve_paths": "MKGatewaySevenProTTD/Classes/CTMediator/**/*",
       "dependencies": {
         "CTMediator": [
 
@@ -58,7 +59,6 @@
     {
       "name": "SDK",
       "source_files": "MKGatewaySevenProTTD/Classes/SDK/**/*.{h,m}",
-      "preserve_paths": "MKGatewaySevenProTTD/Classes/SDK/**/*",
       "dependencies": {
         "MKBaseBleModule": [
 
@@ -71,11 +71,7 @@
     {
       "name": "DeviceModel",
       "source_files": "MKGatewaySevenProTTD/Classes/DeviceModel/**/*.{h,m}",
-      "preserve_paths": "MKGatewaySevenProTTD/Classes/DeviceModel/**/*",
       "dependencies": {
-        "MKBaseModuleLibrary": [
-
-        ],
         "MKGatewaySevenProTTD/SDK": [
 
         ]
@@ -84,12 +80,8 @@
     {
       "name": "DatabaseManager",
       "source_files": "MKGatewaySevenProTTD/Classes/DatabaseManager/**/*.{h,m}",
-      "preserve_paths": "MKGatewaySevenProTTD/Classes/DatabaseManager/**/*",
       "dependencies": {
         "FMDB": [
-
-        ],
-        "MKGatewaySevenProTTD/SDK": [
 
         ],
         "MKGatewaySevenProTTD/DeviceModel": [
@@ -100,7 +92,6 @@
     {
       "name": "LoginManager",
       "source_files": "MKGatewaySevenProTTD/Classes/LoginManager/**/*.{h,m}",
-      "preserve_paths": "MKGatewaySevenProTTD/Classes/LoginManager/**/*",
       "dependencies": {
         "MKIotCloudManager": [
 
@@ -110,11 +101,7 @@
     {
       "name": "ScannerModuleManager",
       "source_files": "MKGatewaySevenProTTD/Classes/ScannerModuleManager/**/*.{h,m}",
-      "preserve_paths": "MKGatewaySevenProTTD/Classes/ScannerModuleManager/**/*",
       "dependencies": {
-        "MKScannerCommonModule": [
-
-        ],
         "MKGatewaySevenProTTD/SDK": [
 
         ]
@@ -123,7 +110,6 @@
     {
       "name": "Functions",
       "source_files": "MKGatewaySevenProTTD/Classes/Functions/**/*.{h,m}",
-      "preserve_paths": "MKGatewaySevenProTTD/Classes/Functions/**/*",
       "dependencies": {
         "MKGatewaySevenProTTD/SDK": [
 

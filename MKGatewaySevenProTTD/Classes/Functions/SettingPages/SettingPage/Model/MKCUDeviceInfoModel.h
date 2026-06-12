@@ -30,6 +30,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, copy)NSString *btMac;
 
+@property (nonatomic, copy)NSString *bleFirmware;
+
 - (void)readDataWithSucBlock:(void (^)(NSArray <MKScannerDeviceInfoModel *>*dataList))sucBlock
                  failedBlock:(void (^)(NSError *error))failedBlock;
 

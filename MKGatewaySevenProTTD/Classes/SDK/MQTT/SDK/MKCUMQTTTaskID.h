@@ -116,7 +116,8 @@ typedef NS_ENUM(NSInteger, mk_cu_serverOperationID) {
     mk_cu_server_taskBxpBtnRemotePowerOffOperation,         //BXP-B-D 远程关机
     mk_cu_server_taskBxpBtnReadAdvParamsOperation,          //BXP-B-D 读取广播参数
     mk_cu_server_taskBxpBtnConfigAdvParamsOperation,        //BXP-B-D 配置广播参数
-    
+    mk_cu_server_taskBxpBtnReadBatteryAdvModeOperation,     //BXP-B-D 读取广中电池电压类型
+    mk_cu_server_taskBxpBtnConfigBatteryAdvModeOperation,   //BXP-B-D 配置广中电池电压类型
     
     mk_cu_server_taskConnectBXPButtonCRWithMacOperation,    //BXP-B-CR 连接设备
     mk_cu_server_taskReadBXPButtonCRConnectedDeviceInfoOperation,   //BXP-B-CR读取设备信息
@@ -131,7 +132,8 @@ typedef NS_ENUM(NSInteger, mk_cu_serverOperationID) {
     mk_cu_server_taskBXPCRNotifyAlarmDataOperation,                 //BXP-B-CR控制监听触发记录
     mk_cu_server_taskBxpBtnCRReadAdvParamsOperation,                //BXP-B-CR读取广播参数
     mk_cu_server_taskBxpBtnCRConfigAdvParamsOperation,              //BXP-B-CR配置广播参数
-    
+    mk_cu_server_taskBxpBtnCRReadBatteryAdvModeOperation,           //BXP-B-CR读取广播中电池电压显示类型
+    mk_cu_server_taskBxpBtnCRConfigBatteryAdvModeOperation,         //BXP-B-CR配置广播中电池电压显示类型
     
     mk_cu_server_taskConnectBXPCWithMacOperation,           //BXP-C 连接设备
     mk_cu_server_taskReadBXPCConnectedDeviceInfoOperation,  //BXP-C 读取设备信息
@@ -184,6 +186,8 @@ typedef NS_ENUM(NSInteger, mk_cu_serverOperationID) {
     mk_cu_server_taskBXPSPowerOffOperation,                 //BXP-S 远程关机
     mk_cu_server_taskReadBXPSAdvParamsOperation,            //BXP-S 读取通道广播参数
     mk_cu_server_taskConfigBXPSAdvParamsOperation,          //BXP-S 配置通道广播参数
+    mk_cu_server_taskReadBXPSBatteryAdvModeOperation,       //BXP-S 读取电池电压显示类型
+    mk_cu_server_taskConfigBXPSBatteryAdvModeOperation,     //BXP-S 配置电池电压显示类型
     
     mk_cu_server_taskConnectMKPirWithMacOperation,          //MK Pir 连接设备
     mk_cu_server_taskReadMKPirConnectedDeviceInfoOperation, //MK Pir 读取设备信息
@@ -213,4 +217,10 @@ typedef NS_ENUM(NSInteger, mk_cu_serverOperationID) {
     mk_cu_server_taskReadUploadDataIntervalOperation,           //读取数据上报间隔
     mk_cu_server_taskConfigUploadDataIntervalOperation,     //配置数据上报间隔
     mk_cu_server_taskReadFilterByNanoBeaconOperation,       //读取NanoBeacon过滤内容
+    
+    mk_cu_server_taskReadDataParsingSettingOperation,   //读取各beacon解析开关
+    mk_cu_server_taskConfigDataParsingSettingOperation, //配置各beacon解析开关
+    
+    mk_cu_server_taskReadBleScanModeOperation,  //读取蓝牙扫描模式
+    mk_cu_server_taskConfigBleScanModeOperation,  //配置蓝牙扫描模式
 };

@@ -166,7 +166,7 @@ static NSString *const noteMsg = @"Please note the WIFI settings and MQTT settin
     if (indexPath.section == 1 && indexPath.row == 2) {
         //Advertise iBeacon
         MKCUBleAdvBeaconModel *model = [[MKCUBleAdvBeaconModel alloc] init];
-        model.isV2 = YES;
+        model.supportConnectable = YES;
         MKScannerBleBeaconController *vc = [[MKScannerBleBeaconController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;

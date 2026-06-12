@@ -50,6 +50,7 @@
         self.software = returnData[@"data"][@"software_version"];
         self.btMac = returnData[@"data"][@"ble_mac"];
         self.wifiStaMac = returnData[@"data"][@"wifi_mac"];
+        self.bleFirmware = returnData[@"data"][@"sl_ble_version"];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -105,9 +106,14 @@
     [list addObject:cellModel7];
     
     MKScannerDeviceInfoModel *cellModel8 = [[MKScannerDeviceInfoModel alloc] init];
-    cellModel8.key = ([MKScannerDeviceModelManager shared].isV2 ? @"BLE MAC" : @"BT MAC");
-    cellModel8.value = self.btMac;
+    cellModel8.key = @"BLE Firmware version";
+    cellModel8.value = self.bleFirmware;
     [list addObject:cellModel8];
+    
+    MKScannerDeviceInfoModel *cellModel9 = [[MKScannerDeviceInfoModel alloc] init];
+    cellModel9.key = @"BLE MAC";
+    cellModel9.value = self.btMac;
+    [list addObject:cellModel9];
     
     return list;
 }

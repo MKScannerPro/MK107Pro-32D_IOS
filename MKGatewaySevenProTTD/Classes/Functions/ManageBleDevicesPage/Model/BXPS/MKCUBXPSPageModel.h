@@ -14,38 +14,15 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MKCUBXPSPageModel : NSObject<MKScannerBXPSProtocol>
 
+/// 对于一些新的设备，支持电池百分比和电池电量两种模式
+@property (nonatomic, assign)BOOL supportBatteryMode;
+
 @property (nonatomic, copy)NSString *title;
 
 @property (nonatomic, strong)NSDictionary *deviceBleInfo;
 
 /// 设备断开连接
 @property (nonatomic, copy)void (^receiveDisconnectBlock)(void);
-
-- (id <MKScannerButtonDfuV2Protocol>)dfuProtocol;
-
-- (id <MKScannerRealTimeTHDataProtocol>)realTimeTHDataProtocol;
-
-- (id <MKScannerBXPSHistoricalTHDataProtocol>)historicalTHDataProtocol;
-
-- (id <MKScannerAccDataProtocol>)accProtocol;
-
-- (id <MKScannerTHDataSampleRateProtocol>)sampleRateProtocol;
-
-- (id <MKScannerBXPSHallCountProtocol>)hallCountProtocol;
-
-- (id <MKScannerBXPSReminderProtocol>)remoteReminderProtocol;
-
-- (id <MKScannerBXPSAdvParamsProtocol>)advProtocol;
-
-
-- (void)readConnectedStatusWithSucBlock:(void (^)(id returnData))sucBlock
-                            failedBlock:(void (^)(NSError *error))failedBlock;
-
-- (void)disconnectWithSucBlock:(void (^)(id returnData))sucBlock
-                   failedBlock:(void (^)(NSError *error))failedBlock;
-
-- (void)powerOffWithSucBlock:(void (^)(id returnData))sucBlock
-                 failedBlock:(void (^)(NSError *error))failedBlock;
 
 @end
 
