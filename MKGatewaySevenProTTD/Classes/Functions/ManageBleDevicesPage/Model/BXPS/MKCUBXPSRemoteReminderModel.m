@@ -19,11 +19,39 @@
 
 @implementation MKCUBXPSRemoteReminderModel
 
-- (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
+- (instancetype)init {
+    if (self = [super init]) {
+        _supportBuzzer = YES;
+    }
+    return self;
+}
+
+- (void)ledRemoteReminderWithColor:(NSInteger)color
+                      blinkingTime:(NSInteger)blinkingTime
+                  blinkingInterval:(NSInteger)blinkingInterval
+                          sucBlock:(void (^)(void))sucBlock
+                       failedBlock:(void (^)(NSError *error))failedBlock; {
     [MKCUMQTTInterface cu_bxpBXPSLedRemoteReminderWithBleMac:[MKCUManageBleDevicesManager shared].bleMac
-                                                       color:self.color
-                                                blinkingTime:[self.blinkingTime integerValue]
-                                            blinkingInterval:[self.blinkingInterval integerValue]
+                                                       color:color
+                                                blinkingTime:blinkingTime
+                                            blinkingInterval:blinkingInterval
+                                                  macAddress:[MKScannerDeviceModelManager shared].macAddress
+                                                       topic:[MKScannerDeviceModelManager shared].subscribedTopic
+                                                    sucBlock:^(id  _Nonnull returnData) {
+        if (sucBlock) {
+            sucBlock();
+        }
+    }
+                                                 failedBlock:failedBlock];
+}
+
+- (void)buzzerRemoteReminderWithRingingTime:(NSInteger)ringingTime
+                            ringingInterval:(NSInteger)ringingInterval
+                                   sucBlock:(void (^)(void))sucBlock
+                                failedBlock:(void (^)(NSError *error))failedBlock {
+    [MKCUMQTTInterface cu_bxpSBuzzerRemoteReminderWithBleMac:[MKCUManageBleDevicesManager shared].bleMac
+                                                    ringTime:ringingTime
+                                                ringInterval:ringingInterval
                                                   macAddress:[MKScannerDeviceModelManager shared].macAddress
                                                        topic:[MKScannerDeviceModelManager shared].subscribedTopic
                                                     sucBlock:^(id  _Nonnull returnData) {
