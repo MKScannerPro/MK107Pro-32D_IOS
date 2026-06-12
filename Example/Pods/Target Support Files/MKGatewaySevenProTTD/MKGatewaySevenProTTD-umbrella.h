@@ -132,6 +132,7 @@
 #import "MKCUOTAPageModel.h"
 #import "MKCUReconnectTimeModel.h"
 #import "MKCUResetByButtonModel.h"
+#import "MKCUSettingForV2PageModel.h"
 #import "MKCUSettingModel.h"
 #import "MKCUSystemTimeModel.h"
 #import "MKCUSyncDeviceController.h"

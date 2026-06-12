@@ -89,8 +89,6 @@ typedef NS_ENUM(NSInteger, mk_cu_serverOperationID) {
     mk_cu_server_taskReadBXPButtonConnectedDeviceInfoOperation, //读取已连接BXP-Button设备信息
     mk_cu_server_taskReadBXPButtonStatusOperation,              //读取已连接BXP-Button的状态
     mk_cu_server_taskDismissAlarmStatusOperation,               //BXP-Button消警
-    mk_cu_server_taskConfigDeviceLedReminderOperation,          //LED提醒
-    mk_cu_server_taskConfigDeviceBuzzerReminderOperation,       //Buzzer提醒
     
     mk_cu_server_taskReadGatewayBleConnectStatusOperation,      //读取网关蓝牙连接的状态
     
@@ -224,4 +222,7 @@ typedef NS_ENUM(NSInteger, mk_cu_serverOperationID) {
     
     mk_cu_server_taskReadBleScanModeOperation,  //读取蓝牙扫描模式
     mk_cu_server_taskConfigBleScanModeOperation,  //配置蓝牙扫描模式
+    
+    mk_cu_server_taskReadBleCommunicateTimeoutOperation,    //读取蓝牙连接通信超时时间
+    mk_cu_server_taskConfigBleCommunicateTimeoutOperation,  //配置蓝牙连接通信超时时间
 };

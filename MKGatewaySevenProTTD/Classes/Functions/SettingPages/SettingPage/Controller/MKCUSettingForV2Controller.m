@@ -43,6 +43,7 @@
 #import "MKCUIndicatorSettingsController.h"
 #import "MKCUMqttParamsListController.h"
 
+#import "MKCUSettingForV2PageModel.h"
 #import "MKCUDeviceInfoModel.h"
 #import "MKCUAdvBeaconModel.h"
 #import "MKCUCommunicateModel.h"
@@ -54,7 +55,8 @@
 #import "MKCUResetByButtonModel.h"
 
 @interface MKCUSettingForV2Controller ()<UITableViewDelegate,
-UITableViewDataSource>
+UITableViewDataSource,
+mk_textSwitchCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;
 
@@ -68,6 +70,8 @@ UITableViewDataSource>
 
 @property (nonatomic, copy)NSString *localNameAsciiStr;
 
+@property (nonatomic, strong)MKCUSettingForV2PageModel *dataModel;
+
 @end
 
 @implementation MKCUSettingForV2Controller
@@ -79,7 +83,7 @@ UITableViewDataSource>
 - (void)viewDidLoad {
     [super viewDidLoad];
     [self loadSubViews];
-    [self loadSectionDatas];
+    [self readDataFromDevice];
 }
 
 #pragma mark - super method
@@ -147,20 +151,20 @@ UITableViewDataSource>
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
-    if (indexPath.section == 1 && indexPath.row == 0) {
+    if (indexPath.section == 2 && indexPath.row == 0) {
         //OTA
         MKCUOTAPageModel *model = [[MKCUOTAPageModel alloc] init];
         MKScannerOTAController *vc = [[MKScannerOTAController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
-    if (indexPath.section == 1 && indexPath.row == 1) {
+    if (indexPath.section == 2 && indexPath.row == 1) {
         //Modify network settings
         MKCUMqttParamsListController *vc = [[MKCUMqttParamsListController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
-    if (indexPath.section == 2 && indexPath.row == 0) {
+    if (indexPath.section == 2 && indexPath.row == 2) {
         //Device information
         MKCUDeviceInfoModel *model = [[MKCUDeviceInfoModel alloc] init];
         MKScannerDeviceInfoController *vc = [[MKScannerDeviceInfoController alloc] initWithProtocol:model];
@@ -194,13 +198,31 @@ UITableViewDataSource>
         return cell;
     }
     if (indexPath.section == 1) {
-        MKSettingTextCell *cell = [MKSettingTextCell initCellWithTableView:tableView];
+        MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
         cell.dataModel = self.section1List[indexPath.row];
+        cell.delegate = self;
         return cell;
     }
     MKSettingTextCell *cell = [MKSettingTextCell initCellWithTableView:tableView];
     cell.dataModel = self.section2List[indexPath.row];
     return cell;
+}
+
+#pragma mark - mk_textSwitchCellDelegate
+/// 开关状态发生改变了
+/// @param isOn 当前开关状态
+/// @param index 当前cell所在的index
+- (void)mk_textSwitchCellStatusChanged:(BOOL)isOn index:(NSInteger)index {
+    if (index == 0) {
+        //Output switch
+        [self configOutputSwitch:isOn];
+        return;
+    }
+    if (index == 1) {
+        //Output control by button
+        [self configOutputControlByButton:isOn];
+        return;
+    }
 }
 
 #pragma mark - event method
@@ -289,6 +311,21 @@ UITableViewDataSource>
     }];
 }
 
+#pragma mark - Interface
+- (void)readDataFromDevice {
+    [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
+    @weakify(self);
+    [self.dataModel readDataWithSucBlock:^{
+        @strongify(self);
+        [[MKHudManager share] hide];
+        [self loadSectionDatas];
+    } failedBlock:^(NSError * _Nonnull error) {
+        @strongify(self);
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
+    }];
+}
+
 #pragma mark - 设备复位
 - (void)resetDevice {
     [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
@@ -324,6 +361,41 @@ UITableViewDataSource>
     } failedBlock:^(NSError * _Nonnull error) {
         [[MKHudManager share] hide];
         [self.view showCentralToast:error.userInfo[@"errorInfo"]];
+    }];
+}
+
+#pragma mark - 插座开关控制状态
+- (void)configOutputSwitch:(BOOL)isOn {
+    [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
+    [MKCUMQTTInterface cu_configOutputSwitch:isOn macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:@"Success!"];
+        self.dataModel.output = isOn;
+        MKTextSwitchCellModel *cellModel = self.section1List[0];
+        cellModel.isOn = isOn;
+    } failedBlock:^(NSError * _Nonnull error) {
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
+        MKTextSwitchCellModel *cellModel = self.section1List[0];
+        cellModel.isOn = !isOn;
+        [self.tableView mk_reloadRow:0 inSection:1 withRowAnimation:UITableViewRowAnimationNone];
+    }];
+}
+
+- (void)configOutputControlByButton:(BOOL)isOn {
+    [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
+    [MKCUMQTTInterface cu_configOutputControlByButton:isOn macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:@"Success!"];
+        self.dataModel.outputByButton = isOn;
+        MKTextSwitchCellModel *cellModel = self.section1List[1];
+        cellModel.isOn = isOn;
+    } failedBlock:^(NSError * _Nonnull error) {
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
+        MKTextSwitchCellModel *cellModel = self.section1List[1];
+        cellModel.isOn = !isOn;
+        [self.tableView mk_reloadRow:1 inSection:1 withRowAnimation:UITableViewRowAnimationNone];
     }];
 }
 
@@ -368,19 +440,31 @@ UITableViewDataSource>
 }
 
 - (void)loadSection1Datas {
-    MKSettingTextCellModel *cellModel1 = [[MKSettingTextCellModel alloc] init];
-    cellModel1.leftMsg = @"OTA";
+    MKTextSwitchCellModel *cellModel1 = [[MKTextSwitchCellModel alloc] init];
+    cellModel1.index = 0;
+    cellModel1.msg = @"Output switch";
+    cellModel1.isOn = self.dataModel.output;
     [self.section1List addObject:cellModel1];
     
-    MKSettingTextCellModel *cellModel2 = [[MKSettingTextCellModel alloc] init];
-    cellModel2.leftMsg = @"Modify Network Settings";
+    MKTextSwitchCellModel *cellModel2 = [[MKTextSwitchCellModel alloc] init];
+    cellModel2.index = 1;
+    cellModel2.msg = @"Output control by button";
+    cellModel2.isOn = self.dataModel.outputByButton;
     [self.section1List addObject:cellModel2];
 }
 
 - (void)loadSection2Datas {
-    MKSettingTextCellModel *cellModel = [[MKSettingTextCellModel alloc] init];
-    cellModel.leftMsg = @"Device information";
-    [self.section2List addObject:cellModel];
+    MKSettingTextCellModel *cellModel1 = [[MKSettingTextCellModel alloc] init];
+    cellModel1.leftMsg = @"OTA";
+    [self.section2List addObject:cellModel1];
+    
+    MKSettingTextCellModel *cellModel2 = [[MKSettingTextCellModel alloc] init];
+    cellModel2.leftMsg = @"Modify Network Settings";
+    [self.section2List addObject:cellModel2];
+    
+    MKSettingTextCellModel *cellModel3 = [[MKSettingTextCellModel alloc] init];
+    cellModel3.leftMsg = @"Device information";
+    [self.section2List addObject:cellModel3];
 }
 
 #pragma mark - UI
@@ -435,6 +519,13 @@ UITableViewDataSource>
         _headerList = [NSMutableArray array];
     }
     return _headerList;
+}
+
+- (MKCUSettingForV2PageModel *)dataModel {
+    if (!_dataModel) {
+        _dataModel = [[MKCUSettingForV2PageModel alloc] init];
+    }
+    return _dataModel;
 }
 
 - (UIView *)tableFooterView {

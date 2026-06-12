@@ -64,7 +64,7 @@
         if (isOn) {
             [[NSNotificationCenter defaultCenter] addObserver:self
                                                      selector:@selector(receiveAccDatas:)
-                                                         name:MKCUReceiveBXPDAccDataNotification
+                                                         name:MKCUReceiveBXPSAccDataNotification
                                                        object:nil];
         }else {
             [[NSNotificationCenter defaultCenter] removeObserver:self];

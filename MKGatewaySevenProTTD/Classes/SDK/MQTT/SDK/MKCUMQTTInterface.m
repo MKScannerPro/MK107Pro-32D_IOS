@@ -2465,87 +2465,6 @@
                                failedBlock:failedBlock];
 }
 
-+ (void)cu_configDeviceLedReminderWithBleMac:(NSString *)bleMacAddress
-                                    interval:(NSInteger)interval
-                                    duration:(NSInteger)duration
-                                  macAddress:(NSString *)macAddress
-                                       topic:(NSString *)topic
-                                    sucBlock:(void (^)(id returnData))sucBlock
-                                 failedBlock:(void (^)(NSError *error))failedBlock {
-    NSString *checkMsg = [self checkMacAddress:macAddress topic:topic];
-    if (ValidStr(checkMsg)) {
-        [self operationFailedBlockWithMsg:checkMsg failedBlock:failedBlock];
-        return;
-    }
-    if (!ValidStr(bleMacAddress) || bleMacAddress.length != 12 || ![bleMacAddress regularExpressions:isHexadecimal]) {
-        [self operationFailedBlockWithMsg:@"Params error" failedBlock:failedBlock];
-        return;
-    }
-    if (interval < 0 || interval > 100 || duration < 1 || duration > 6000) {
-        [self operationFailedBlockWithMsg:@"Params error" failedBlock:failedBlock];
-        return;
-    }
-    NSDictionary *data = @{
-        @"msg_id":@(1109),
-        @"device_info":@{
-                @"mac":macAddress
-        },
-        @"data":@{
-            @"mac":bleMacAddress,
-            @"flash_interval":@(interval),
-            @"flash_time":@(duration)
-        }
-    };
-    [[MKCUMQTTDataManager shared] sendData:data
-                                     topic:topic
-                                macAddress:macAddress
-                                    taskID:mk_cu_server_taskConfigDeviceLedReminderOperation
-                                   timeout:50
-                                  sucBlock:sucBlock
-                               failedBlock:failedBlock];
-}
-
-+ (void)cu_configDeviceBuzzerReminderWithBleMac:(NSString *)bleMacAddress
-                                       interval:(NSInteger)interval
-                                       duration:(NSInteger)duration
-                                     macAddress:(NSString *)macAddress
-                                          topic:(NSString *)topic
-                                       sucBlock:(void (^)(id returnData))sucBlock
-                                    failedBlock:(void (^)(NSError *error))failedBlock {
-    NSString *checkMsg = [self checkMacAddress:macAddress topic:topic];
-    if (ValidStr(checkMsg)) {
-        [self operationFailedBlockWithMsg:checkMsg failedBlock:failedBlock];
-        return;
-    }
-    if (!ValidStr(bleMacAddress) || bleMacAddress.length != 12 || ![bleMacAddress regularExpressions:isHexadecimal]) {
-        [self operationFailedBlockWithMsg:@"Params error" failedBlock:failedBlock];
-        return;
-    }
-    if (interval < 0 || interval > 100 || duration < 1 || duration > 6000) {
-        [self operationFailedBlockWithMsg:@"Params error" failedBlock:failedBlock];
-        return;
-    }
-    
-    NSDictionary *data = @{
-        @"msg_id":@(1111),
-        @"device_info":@{
-                @"mac":macAddress
-        },
-        @"data":@{
-            @"mac":bleMacAddress,
-            @"ring_interval":@(interval),
-            @"ring_time":@(duration)
-        }
-    };
-    [[MKCUMQTTDataManager shared] sendData:data
-                                     topic:topic
-                                macAddress:macAddress
-                                    taskID:mk_cu_server_taskConfigDeviceBuzzerReminderOperation
-                                   timeout:50
-                                  sucBlock:sucBlock
-                               failedBlock:failedBlock];
-}
-
 + (void)cu_readFilterByTofWithMacAddress:(NSString *)macAddress
                                    topic:(NSString *)topic
                                 sucBlock:(void (^)(id returnData))sucBlock
@@ -6714,6 +6633,61 @@
                                 macAddress:macAddress
                                     taskID:mk_cu_server_taskNotifyMKTofSensorDataOperation
                                    timeout:50
+                                  sucBlock:sucBlock
+                               failedBlock:failedBlock];
+}
+
+#pragma mark *********************  Normal Ble  ************************
++ (void)cu_readBleCommunicateTimeoutWithMacAddress:(NSString *)macAddress
+                                             topic:(NSString *)topic
+                                          sucBlock:(void (^)(id returnData))sucBlock
+                                       failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *checkMsg = [self checkMacAddress:macAddress topic:topic];
+    if (ValidStr(checkMsg)) {
+        [self operationFailedBlockWithMsg:checkMsg failedBlock:failedBlock];
+        return;
+    }
+    NSDictionary *data = @{
+        @"msg_id":@(2209),
+        @"device_info":@{
+                @"mac":macAddress
+        },
+    };
+    [[MKCUMQTTDataManager shared] sendData:data
+                                     topic:topic
+                                macAddress:macAddress
+                                    taskID:mk_cu_server_taskReadBleCommunicateTimeoutOperation
+                                  sucBlock:sucBlock
+                               failedBlock:failedBlock];
+}
+
++ (void)cu_configBleCommunicateTimeout:(NSInteger)timeout
+                            macAddress:(NSString *)macAddress
+                                 topic:(NSString *)topic
+                              sucBlock:(void (^)(id returnData))sucBlock
+                           failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *checkMsg = [self checkMacAddress:macAddress topic:topic];
+    if (ValidStr(checkMsg)) {
+        [self operationFailedBlockWithMsg:checkMsg failedBlock:failedBlock];
+        return;
+    }
+    if (timeout < 0 || timeout > 60) {
+        [self operationFailedBlockWithMsg:@"Params error" failedBlock:failedBlock];
+        return;
+    }
+    NSDictionary *data = @{
+        @"msg_id":@(1209),
+        @"device_info":@{
+                @"mac":macAddress
+        },
+        @"data":@{
+                @"timeout":@(timeout),
+        },
+    };
+    [[MKCUMQTTDataManager shared] sendData:data
+                                     topic:topic
+                                macAddress:macAddress
+                                    taskID:mk_cu_server_taskConfigBleCommunicateTimeoutOperation
                                   sucBlock:sucBlock
                                failedBlock:failedBlock];
 }

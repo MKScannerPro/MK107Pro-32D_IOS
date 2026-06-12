@@ -156,7 +156,10 @@ static NSString *const noteMsg = @"Please note the WIFI settings and MQTT settin
     }
     if (indexPath.section == 1 && indexPath.row == 1) {
         //Scanner Filter
+        BOOL supportInterval = [[MKCUDeviceMQTTParamsModel shared].deviceModel.deviceType isEqualToString:@"61"];
         MKCUBleScannerFilterModel *model = [[MKCUBleScannerFilterModel alloc] init];
+        model.title = (supportInterval ? @"Scan & Upload" : @"Scanner Filter");
+        model.supportInterval = supportInterval;
         MKScannerBleScannerFilterController *vc = [[MKScannerBleScannerFilterController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;

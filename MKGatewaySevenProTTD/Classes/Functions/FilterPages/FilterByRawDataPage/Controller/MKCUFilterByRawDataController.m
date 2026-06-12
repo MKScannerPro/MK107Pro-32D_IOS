@@ -31,7 +31,6 @@
 #import "MKScannerFilterByPirController.h"
 #import "MKScannerFilterByOtherController.h"
 #import "MKScannerFilterByTofController.h"
-#import "MKScannerFilterByNanoBeaconController.h"
 
 #import "MKCUDeviceModel.h"
 
@@ -48,7 +47,6 @@
 #import "MKCUFilterByUIDModel.h"
 #import "MKCUFilterByURLModel.h"
 #import "MKCUFilterByTofModel.h"
-#import "MKCUFilterByNanoBeaconModel.h"
 
 @interface MKCUFilterByRawDataController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -145,13 +143,6 @@ mk_textSwitchCellDelegate>
         return;
     }
     if (indexPath.section == 2 && indexPath.row == 4) {
-        //Nano Beacon
-        MKCUFilterByNanoBeaconModel *model = [[MKCUFilterByNanoBeaconModel alloc] init];
-        MKScannerFilterByNanoBeaconController *vc = [[MKScannerFilterByNanoBeaconController alloc] initWithProtocol:model];
-        [self.navigationController pushViewController:vc animated:YES];
-        return;
-    }
-    if (indexPath.section == 2 && indexPath.row == 5) {
         //Other
         MKCUFilterByOtherModel *model = [[MKCUFilterByOtherModel alloc] init];
         MKScannerFilterByOtherController *vc = [[MKScannerFilterByOtherController alloc] initWithProtocol:model];
@@ -318,10 +309,7 @@ mk_textSwitchCellDelegate>
     cellModel11.rightMsg = (self.dataModel.tof ? @"ON" : @"OFF");
     
     MKNormalTextCellModel *cellModel12 = self.section2List[4];
-    cellModel12.rightMsg = (self.dataModel.nanoBeacon ? @"ON" : @"OFF");
-    
-    MKNormalTextCellModel *cellModel13 = self.section2List[5];
-    cellModel13.rightMsg = (self.dataModel.other ? @"ON" : @"OFF");
+    cellModel12.rightMsg = (self.dataModel.other ? @"ON" : @"OFF");
     
     [self.tableView reloadData];
 }
@@ -388,13 +376,8 @@ mk_textSwitchCellDelegate>
     
     MKNormalTextCellModel *cellModel5 = [[MKNormalTextCellModel alloc] init];
     cellModel5.showRightIcon = YES;
-    cellModel5.leftMsg = @"NanoBeacon info";
+    cellModel5.leftMsg = @"Other";
     [self.section2List addObject:cellModel5];
-    
-    MKNormalTextCellModel *cellModel6 = [[MKNormalTextCellModel alloc] init];
-    cellModel6.showRightIcon = YES;
-    cellModel6.leftMsg = @"Other";
-    [self.section2List addObject:cellModel6];
 }
 
 #pragma mark - UI

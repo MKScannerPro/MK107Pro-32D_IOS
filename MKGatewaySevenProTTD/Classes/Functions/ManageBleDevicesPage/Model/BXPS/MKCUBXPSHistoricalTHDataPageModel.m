@@ -27,7 +27,7 @@
 - (void)notifyHistoricalHTData:(BOOL)isOn
                       sucBlock:(void (^)(void))sucBlock
                    failedBlock:(void (^)(NSError *error))failedBlock {
-    [MKCUMQTTInterface cu_bxpBXPSNotifyAccDataWithBleMac:[MKCUManageBleDevicesManager shared].bleMac
+    [MKCUMQTTInterface cu_bxpBXPSNotifyHistoricalHTDataWithBleMac:[MKCUManageBleDevicesManager shared].bleMac
                                                   notify:isOn
                                               macAddress:[MKScannerDeviceModelManager shared].macAddress
                                                    topic:[MKScannerDeviceModelManager shared].subscribedTopic

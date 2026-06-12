@@ -62,15 +62,7 @@
         if (!success) {
             return @{};
         }
-        return [self dataParserGetDataSuccess:json operationID:mk_cu_server_taskConfigDeviceLedReminderOperation];
-    }
-    if (msgID == 3112) {
-        //控制B1 蜂鸣器结果
-        BOOL success = ([json[@"result_code"] integerValue] == 0);
-        if (!success) {
-            return @{};
-        }
-        return [self dataParserGetDataSuccess:json operationID:mk_cu_server_taskConfigDeviceBuzzerReminderOperation];
+        return [self dataParserGetDataSuccess:json operationID:mk_cu_server_taskBxpBtnLedRemoteReminderOperation];
     }
     if (msgID == 3112) {
         //控制B1 蜂鸣器结果
@@ -1056,6 +1048,9 @@
     }else if (msgID == 1205) {
         //指定MKCU3 V2设备DFU升级
         operationID = mk_cu_server_taskStartBXPDfuWithMacOperation;
+    }else if (msgID == 1209) {
+        //配置蓝牙连接通信超时时间
+        operationID = mk_cu_server_taskConfigBleCommunicateTimeoutOperation;
     }
     return [self dataParserGetDataSuccess:json operationID:operationID];
 }
@@ -1188,6 +1183,9 @@
     }else if (msgID == 2201) {
         //读取网关蓝牙连接的状态
         operationID = mk_cu_server_taskReadGatewayBleConnectStatusOperation;
+    }else if (msgID == 2209) {
+        //读取蓝牙连接通信超时时间
+        operationID = mk_cu_server_taskReadBleCommunicateTimeoutOperation;
     }
     return [self dataParserGetDataSuccess:json operationID:operationID];
 }
