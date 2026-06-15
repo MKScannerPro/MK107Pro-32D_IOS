@@ -493,6 +493,16 @@
                          failureBlock:failedBlock];
 }
 
++ (void)cu_readFilterReportIntervalWithSucBlock:(void (^)(id returnData))sucBlock
+                                    failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = @"ed006900";
+    [centralManager addTaskWithTaskID:mk_cu_taskReadFilterReportIntervalOperation
+                       characteristic:peripheral.cu_custom
+                          commandData:commandString
+                         successBlock:sucBlock
+                         failureBlock:failedBlock];
+}
+
 #pragma mark *********************BLE Adv Params************************
 
 + (void)cu_readAdvertiseBeaconStatusWithSucBlock:(void (^)(id returnData))sucBlock
