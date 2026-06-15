@@ -91,7 +91,7 @@ static NSString *const noteMsg = @"Please note the WIFI settings and MQTT settin
     [super viewDidLoad];
     [self loadSubViews];
     [self loadSectionDatas];
-    [MKCUDeviceMQTTParamsModel shared].deviceModel.deviceType = @"71";
+    [MKCUDeviceMQTTParamsModel shared].deviceModel.deviceType = @"61";
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(deviceConnectStateChanged)
                                                  name:mk_cu_peripheralConnectStateChangedNotification
