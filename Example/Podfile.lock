@@ -453,39 +453,39 @@ PODS:
     - MJRefresh (~> 3.7.5)
     - MKBaseModuleLibrary
     - MKCustomUIModule/View/MKTextField
-  - MKGatewaySevenProTTD (0.1.0):
+  - MKGatewaySevenProTTD (0.1.1):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKGatewaySevenProTTD/CTMediator (= 0.1.0)
-    - MKGatewaySevenProTTD/DatabaseManager (= 0.1.0)
-    - MKGatewaySevenProTTD/DeviceModel (= 0.1.0)
-    - MKGatewaySevenProTTD/Functions (= 0.1.0)
-    - MKGatewaySevenProTTD/LoginManager (= 0.1.0)
-    - MKGatewaySevenProTTD/ScannerModuleManager (= 0.1.0)
-    - MKGatewaySevenProTTD/SDK (= 0.1.0)
-    - MKGatewaySevenProTTD/Target (= 0.1.0)
+    - MKGatewaySevenProTTD/CTMediator (= 0.1.1)
+    - MKGatewaySevenProTTD/DatabaseManager (= 0.1.1)
+    - MKGatewaySevenProTTD/DeviceModel (= 0.1.1)
+    - MKGatewaySevenProTTD/Functions (= 0.1.1)
+    - MKGatewaySevenProTTD/LoginManager (= 0.1.1)
+    - MKGatewaySevenProTTD/ScannerModuleManager (= 0.1.1)
+    - MKGatewaySevenProTTD/SDK (= 0.1.1)
+    - MKGatewaySevenProTTD/Target (= 0.1.1)
     - MKScannerCommonModule
     - MLInputDodger
-  - MKGatewaySevenProTTD/CTMediator (0.1.0):
+  - MKGatewaySevenProTTD/CTMediator (0.1.1):
     - CTMediator
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKScannerCommonModule
     - MLInputDodger
-  - MKGatewaySevenProTTD/DatabaseManager (0.1.0):
+  - MKGatewaySevenProTTD/DatabaseManager (0.1.1):
     - FMDB
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKGatewaySevenProTTD/DeviceModel
     - MKScannerCommonModule
     - MLInputDodger
-  - MKGatewaySevenProTTD/DeviceModel (0.1.0):
+  - MKGatewaySevenProTTD/DeviceModel (0.1.1):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKGatewaySevenProTTD/SDK
     - MKScannerCommonModule
     - MLInputDodger
-  - MKGatewaySevenProTTD/Functions (0.1.0):
+  - MKGatewaySevenProTTD/Functions (0.1.1):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKGatewaySevenProTTD/CTMediator
@@ -496,53 +496,53 @@ PODS:
     - MKGatewaySevenProTTD/SDK
     - MKScannerCommonModule
     - MLInputDodger
-  - MKGatewaySevenProTTD/LoginManager (0.1.0):
+  - MKGatewaySevenProTTD/LoginManager (0.1.1):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKIotCloudManager
     - MKScannerCommonModule
     - MLInputDodger
-  - MKGatewaySevenProTTD/ScannerModuleManager (0.1.0):
+  - MKGatewaySevenProTTD/ScannerModuleManager (0.1.1):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKGatewaySevenProTTD/SDK
     - MKScannerCommonModule
     - MLInputDodger
-  - MKGatewaySevenProTTD/SDK (0.1.0):
+  - MKGatewaySevenProTTD/SDK (0.1.1):
     - MKBaseBleModule
     - MKBaseModuleLibrary
     - MKBaseMQTTModule
     - MKCustomUIModule
     - MKScannerCommonModule
     - MLInputDodger
-  - MKGatewaySevenProTTD/Target (0.1.0):
+  - MKGatewaySevenProTTD/Target (0.1.1):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKGatewaySevenProTTD/Functions
     - MKScannerCommonModule
     - MLInputDodger
-  - MKIotCloudManager (0.0.12):
-    - MKIotCloudManager/SDK (= 0.0.12)
-    - MKIotCloudManager/View (= 0.0.12)
-  - MKIotCloudManager/SDK (0.0.12):
-    - MKIotCloudManager/SDK/Config (= 0.0.12)
-    - MKIotCloudManager/SDK/MKNetwork (= 0.0.12)
-    - MKIotCloudManager/SDK/NetworkService (= 0.0.12)
-  - MKIotCloudManager/SDK/Config (0.0.12)
-  - MKIotCloudManager/SDK/MKNetwork (0.0.12):
+  - MKIotCloudManager (0.0.13):
+    - MKIotCloudManager/SDK (= 0.0.13)
+    - MKIotCloudManager/View (= 0.0.13)
+  - MKIotCloudManager/SDK (0.0.13):
+    - MKIotCloudManager/SDK/Config (= 0.0.13)
+    - MKIotCloudManager/SDK/MKNetwork (= 0.0.13)
+    - MKIotCloudManager/SDK/NetworkService (= 0.0.13)
+  - MKIotCloudManager/SDK/Config (0.0.13)
+  - MKIotCloudManager/SDK/MKNetwork (0.0.13):
     - MKBaseModuleLibrary
     - MKIotCloudManager/SDK/Config
-  - MKIotCloudManager/SDK/NetworkService (0.0.12):
+  - MKIotCloudManager/SDK/NetworkService (0.0.13):
     - MKBaseModuleLibrary
     - MKIotCloudManager/SDK/Config
     - MKIotCloudManager/SDK/MKNetwork
-  - MKIotCloudManager/View (0.0.12):
-    - MKIotCloudManager/View/AccountLoginAlertView (= 0.0.12)
-    - MKIotCloudManager/View/ExitAccountAlertView (= 0.0.12)
-  - MKIotCloudManager/View/AccountLoginAlertView (0.0.12):
+  - MKIotCloudManager/View (0.0.13):
+    - MKIotCloudManager/View/AccountLoginAlertView (= 0.0.13)
+    - MKIotCloudManager/View/ExitAccountAlertView (= 0.0.13)
+  - MKIotCloudManager/View/AccountLoginAlertView (0.0.13):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-  - MKIotCloudManager/View/ExitAccountAlertView (0.0.12):
+  - MKIotCloudManager/View/ExitAccountAlertView (0.0.13):
     - MKBaseModuleLibrary
     - MKCustomUIModule
   - MKScannerCommonModule (0.1.13):
@@ -2559,13 +2559,13 @@ SPEC CHECKSUMS:
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKBaseMQTTModule: 6a934ccf507e0eb807ef8f8a74dacd5d60216834
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
-  MKGatewaySevenProTTD: 4065b45b0032001c2ae79ba05e81f42effc6fb15
-  MKIotCloudManager: 241bd4bb7fae48e6b031c69a40c26637aabe67be
+  MKGatewaySevenProTTD: b2ff5d16f0ff150f67bf622dacbe90ba31cdfd93
+  MKIotCloudManager: 42c48390291e8293df22a8b16f6781fb634ac2ac
   MKScannerCommonModule: 97748cb35e4474a0af7d21854c924e6b69fdc2d9
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
 
-PODFILE CHECKSUM: 34c5b6df55b07ae340d6742688502dbfbfba8bab
+PODFILE CHECKSUM: 0f29c6482a0d65b9081bdecc770890ccd0db48fb
 
 COCOAPODS: 1.16.2

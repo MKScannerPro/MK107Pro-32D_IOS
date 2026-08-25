@@ -13,7 +13,7 @@
 ### Development environment:
 
 * Xcode9+， Please use Xcode9 or high version to develop;
-* iOS14, we limit the minimum iOS system version to 14.0；
+* iOS14, we limit the minimum iOS system version to 18.0；
 
 ### Import to Project
 
