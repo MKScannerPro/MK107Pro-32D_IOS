@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0098F0BF3064BC07007B6D5B /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 0098F0BE3064BC07007B6D5B /* SceneDelegate.m */; };
 		00D291AB2CD87B0D00B713C2 /* MKCUTestController.m in Sources */ = {isa = PBXBuildFile; fileRef = 00D291AA2CD87B0D00B713C2 /* MKCUTestController.m */; };
 		13E2B77F484F53C0D2350C93 /* Pods_MKGatewaySevenProTTD_Example.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2FE302390824143121CFD029 /* Pods_MKGatewaySevenProTTD_Example.framework */; };
 		6003F58E195388D20070C39A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F58D195388D20070C39A /* Foundation.framework */; };
@@ -14,7 +15,6 @@
 		6003F592195388D20070C39A /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F591195388D20070C39A /* UIKit.framework */; };
 		6003F598195388D20070C39A /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6003F596195388D20070C39A /* InfoPlist.strings */; };
 		6003F59A195388D20070C39A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 6003F599195388D20070C39A /* main.m */; };
-		6003F59E195388D20070C39A /* MKAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 6003F59D195388D20070C39A /* MKAppDelegate.m */; };
 		6003F5A9195388D20070C39A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6003F5A8195388D20070C39A /* Images.xcassets */; };
 		6003F5B0195388D20070C39A /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F5AF195388D20070C39A /* XCTest.framework */; };
 		6003F5B1195388D20070C39A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F58D195388D20070C39A /* Foundation.framework */; };
@@ -35,6 +35,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0098F0BD3064BC07007B6D5B /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
+		0098F0BE3064BC07007B6D5B /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
 		00D291A92CD87B0D00B713C2 /* MKCUTestController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MKCUTestController.h; sourceTree = "<group>"; };
 		00D291AA2CD87B0D00B713C2 /* MKCUTestController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MKCUTestController.m; sourceTree = "<group>"; };
 		0B9E5E9F49430DA67EEB8AB8 /* MKGatewaySevenProTTD.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = MKGatewaySevenProTTD.podspec; path = ../MKGatewaySevenProTTD.podspec; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
@@ -50,8 +52,6 @@
 		6003F597195388D20070C39A /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		6003F599195388D20070C39A /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		6003F59B195388D20070C39A /* MKGatewaySevenProTTD-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MKGatewaySevenProTTD-Prefix.pch"; sourceTree = "<group>"; };
-		6003F59C195388D20070C39A /* MKAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MKAppDelegate.h; sourceTree = "<group>"; };
-		6003F59D195388D20070C39A /* MKAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MKAppDelegate.m; sourceTree = "<group>"; };
 		6003F5A8195388D20070C39A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		6003F5AE195388D20070C39A /* MKGatewaySevenProTTD_Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MKGatewaySevenProTTD_Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6003F5AF195388D20070C39A /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
@@ -135,11 +135,11 @@
 			isa = PBXGroup;
 			children = (
 				00D291A82CD87AFA00B713C2 /* Functions */,
-				6003F59C195388D20070C39A /* MKAppDelegate.h */,
-				6003F59D195388D20070C39A /* MKAppDelegate.m */,
 				71719F9D1E33DC2100824A3D /* LaunchScreen.storyboard */,
 				6003F5A8195388D20070C39A /* Images.xcassets */,
 				6003F594195388D20070C39A /* Supporting Files */,
+				0098F0BD3064BC07007B6D5B /* SceneDelegate.h */,
+				0098F0BE3064BC07007B6D5B /* SceneDelegate.m */,
 			);
 			name = "Example for MKGatewaySevenProTTD";
 			path = MKGatewaySevenProTTD;
@@ -373,8 +373,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				00D291AB2CD87B0D00B713C2 /* MKCUTestController.m in Sources */,
-				6003F59E195388D20070C39A /* MKAppDelegate.m in Sources */,
 				6003F59A195388D20070C39A /* main.m in Sources */,
+				0098F0BF3064BC07007B6D5B /* SceneDelegate.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

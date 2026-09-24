@@ -2,25 +2,23 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-	</dict>
-	<key>UIFileSharingEnabled</key>
-	<true/>
-	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>MK107Pro-32D need to use your mobile phone bluetooth to communicate with devices.</string>
-	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>MK107Pro-32D need to use your mobile phone bluetooth to communicate with devices.</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>MK107Pro-32D need to use your mobile phone bluetooth to communicate with devices.</string>
-	<key>NSLocationAlwaysUsageDescription</key>
-	<string>MK107Pro-32D need to use your mobile phone bluetooth to communicate with devices.</string>
-	<key>NSLocationUsageDescription</key>
-	<string>MK107Pro-32D need to use your mobile phone bluetooth to communicate with devices.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>MK107Pro-32D need to use your mobile phone bluetooth to communicate with devices.</string>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+        <key>UISceneConfigurations</key>
+        <dict>
+            <key>UIWindowSceneSessionRoleApplication</key>
+            <array>
+                <dict>
+                    <key>UISceneDelegateClassName</key>
+                    <string>SceneDelegate</string>
+                    <key>UISceneConfigurationName</key>
+                    <string>Default Configuration</string>
+                </dict>
+            </array>
+        </dict>
+    </dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
@@ -42,6 +40,25 @@
 	<key>CFBundleVersion</key>
 	<string>1.0.4</string>
 	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>MK107Pro-32D need to use your mobile phone bluetooth to communicate with devices.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>MK107Pro-32D need to use your mobile phone bluetooth to communicate with devices.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>MK107Pro-32D need to use your mobile phone bluetooth to communicate with devices.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>MK107Pro-32D need to use your mobile phone bluetooth to communicate with devices.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>MK107Pro-32D need to use your mobile phone bluetooth to communicate with devices.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>MK107Pro-32D need to use your mobile phone bluetooth to communicate with devices.</string>
+	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
