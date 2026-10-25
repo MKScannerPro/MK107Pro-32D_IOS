@@ -8,7 +8,7 @@
 
 Pod::Spec.new do |s|
   s.name             = 'MKGatewaySevenProTTD'
-  s.version          = '0.1.1'
+  s.version          = '1.0.5'
   s.summary          = 'A short description of MKGatewaySevenProTTD.'
 
   s.description      = <<-DESC
