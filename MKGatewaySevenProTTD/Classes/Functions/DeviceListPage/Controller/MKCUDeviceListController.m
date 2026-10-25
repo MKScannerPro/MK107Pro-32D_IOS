@@ -19,10 +19,10 @@
 #import "MKCustomUIAdopter.h"
 #import "MKAlertView.h"
 
-#import "MKIoTCloudAccountLoginAlertView.h"
-#import "MKIoTLoginService.h"
+#import "MKIDMLoginAlertWithEnvView.h"
+#import "MKCUNetworkService.h"
 
-#import "MKNetworkManager.h"
+#import "NetworkManager/MKNetworkManager.h"
 
 #import "MKScannerDeviceModelManager.h"
 #import "MKScannerEasyShowView.h"
@@ -470,11 +470,11 @@ MKScannerDeviceModelDelegate>
         [self login:[MKCUUserLoginManager shared].isHome username:[MKCUUserLoginManager shared].username password:[MKCUUserLoginManager shared].password];
         return;
     }
-    MKIoTCloudAccountLoginAlertViewModel *viewModel = [[MKIoTCloudAccountLoginAlertViewModel alloc] init];
+    MKIDMLoginAlertWithEnvViewModel *viewModel = [[MKIDMLoginAlertWithEnvViewModel alloc] init];
     viewModel.account = [MKCUUserLoginManager shared].username;
     viewModel.isHome = [MKCUUserLoginManager shared].isHome;
     viewModel.password = [MKCUUserLoginManager shared].password;
-    MKIoTCloudAccountLoginAlertView *alertView = [[MKIoTCloudAccountLoginAlertView alloc] init];
+    MKIDMLoginAlertWithEnvView *alertView = [[MKIDMLoginAlertWithEnvView alloc] init];
     [alertView showViewWithModel:viewModel completeBlock:^(NSString * _Nonnull account, NSString * _Nonnull password, BOOL isHome) {
         [self login:isHome username:account password:password];
     }];
@@ -632,7 +632,7 @@ MKScannerDeviceModelDelegate>
 
 - (void)login:(BOOL)isHome username:(NSString *)username password:(NSString *)password {
     [[MKHudManager share] showHUDWithTitle:@"Login..." inView:self.view isPenetration:NO];
-    [[MKIoTLoginService share] loginWithUsername:username password:password isHome:isHome sucBlock:^(id returnData) {
+    [[MKCUNetworkService share] loginWithUsername:username password:password sucBlock:^(id returnData) {
         [[MKHudManager share] hide];
         [[MKCUUserLoginManager shared] syncLoginDataWithHome:isHome username:username password:password];
         MKCUSyncDeviceController *vc = [[MKCUSyncDeviceController alloc] init];

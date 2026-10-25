@@ -18,7 +18,7 @@
 #import "MKHudManager.h"
 #import "MKCustomUIAdopter.h"
 
-#import "MKIoTCloudExitAccountAlert.h"
+#import "MKIDMExitAccountAlert.h"
 
 #import "MKCUUserLoginManager.h"
 #import "MKCUNetworkService.h"
@@ -49,7 +49,7 @@ MKCUSyncDeviceCellDelegate>
 
 #pragma mark - super method
 - (void)rightButtonMethod {
-    MKIoTCloudExitAccountAlert *alert = [[MKIoTCloudExitAccountAlert alloc] init];
+    MKIDMExitAccountAlert *alert = [[MKIDMExitAccountAlert alloc] init];
     [alert showWithAccount:[MKCUUserLoginManager shared].username completeBlock:^{
         [[MKCUUserLoginManager shared] syncLoginDataWithHome:[MKCUUserLoginManager shared].isHome username:[MKCUUserLoginManager shared].username password:@""];
         [self.navigationController popViewControllerAnimated:YES];

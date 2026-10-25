@@ -6,7 +6,7 @@
 //  Copyright © 2025 aadyx2007@163.com. All rights reserved.
 //
 
-#import <MKIotCloudManager/MKBaseService.h>
+#import "MKIDMBaseService.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -30,7 +30,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-@interface MKCUNetworkService : MKBaseService
+@interface MKCUNetworkService : MKIDMBaseService
 
 /// 创建Scanner Pro设备
 /// - Parameters:
@@ -42,11 +42,17 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)addScannerProDevicesToCloud:(NSArray <MKCUCreatScannerProDeviceModel *>*)deviceList
                              isHome:(BOOL)isHome
                               token:(NSString *)token
-                           sucBlock:(MKNetworkRequestSuccessBlock)sucBlock
-                          failBlock:(MKNetworkRequestFailureBlock)failBlock;
+                           sucBlock:(MKIDMNetworkRequestSuccessBlock)sucBlock
+                          failBlock:(MKIDMNetworkRequestFailureBlock)failBlock;
 
 /// 取消创建Scanner Pro设备接口
 - (void)cancelAddScannerProDevice;
+
+/// 登录获取token
+- (void)loginWithUsername:(NSString *)username
+                 password:(NSString *)password
+                 sucBlock:(MKIDMNetworkRequestSuccessBlock)sucBlock
+                failBlock:(MKIDMNetworkRequestFailureBlock)failBlock;
 
 @end
 

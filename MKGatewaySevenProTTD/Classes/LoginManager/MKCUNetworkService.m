@@ -11,7 +11,7 @@
 #import "MKMacroDefines.h"
 #import "NSString+MKAdd.h"
 
-#import "MKUrlDefinition.h"
+#import "MKIDMUrlDefinition.h"
 
 
 @implementation MKCUCreatScannerProDeviceModel
@@ -82,12 +82,12 @@
 - (void)addScannerProDevicesToCloud:(NSArray <MKCUCreatScannerProDeviceModel *>*)deviceList
                              isHome:(BOOL)isHome
                               token:(NSString *)token
-                           sucBlock:(MKNetworkRequestSuccessBlock)sucBlock
-                          failBlock:(MKNetworkRequestFailureBlock)failBlock {
+                           sucBlock:(MKIDMNetworkRequestSuccessBlock)sucBlock
+                          failBlock:(MKIDMNetworkRequestFailureBlock)failBlock {
     if (!ValidStr(token)) {
         NSError *error = [self errorWithErrorInfo:@"You should login first"
                                            domain:@"addDeviceToCloud"
-                                             code:RESULT_API_PARAMS_EMPTY];
+                                             code:-10001];
         if (failBlock) {
             failBlock(error);
         }
@@ -101,7 +101,7 @@
         if (ValidStr(params[@"error"])) {
             NSError *error = [self errorWithErrorInfo:params[@"error"]
                                                domain:@"addDeviceToCloud"
-                                                 code:RESULT_API_PARAMS_EMPTY];
+                                                 code:-10001];
             if (failBlock) {
                 failBlock(error);
             }
@@ -115,7 +115,7 @@
     NSURLSession *session = [NSURLSession sessionWithConfiguration:config];
     
     // 创建请求 URL
-    NSString *urlString = (isHome ? MKRequstUrl(@"stage-api/mqtt/mqttGateway/batchAdd") : MKTestRequstUrl(@"prod-api/mqtt/mqttGateway/batchAdd"));
+    NSString *urlString = MKIDMRequstUrl(@"stage-api/mqtt/mqttGateway/batchAdd");
     NSURL *url = [NSURL URLWithString:urlString];
     
     // 创建请求对象
@@ -168,6 +168,63 @@
     if (self.addScannerProDeviceTask.state == NSURLSessionTaskStateRunning) { //如果要取消的请求正在运行中，才取消
         [self.addScannerProDeviceTask cancel];
     }
+}
+
+- (void)loginWithUsername:(NSString *)username
+                 password:(NSString *)password
+                 sucBlock:(MKIDMNetworkRequestSuccessBlock)sucBlock
+                failBlock:(MKIDMNetworkRequestFailureBlock)failBlock {
+    if (!ValidStr(username) || !ValidStr(password)) {
+        if (failBlock) {
+            NSError *error = [self errorWithErrorInfo:@"Params cannot be empty"
+                                               domain:@"login"
+                                                 code:-10001];
+            failBlock(error);
+        }
+        return;
+    }
+
+    NSURLSessionConfiguration *config = [NSURLSessionConfiguration defaultSessionConfiguration];
+    NSURLSession *session = [NSURLSession sessionWithConfiguration:config];
+
+    NSString *urlString = MKIDMRequstUrl(@"/auth/login");
+    NSURL *url = [NSURL URLWithString:urlString];
+
+    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
+    request.HTTPMethod = @"POST";
+    [request setValue:@"application/json" forHTTPHeaderField:@"Content-Type"];
+
+    NSDictionary *parameters = @{
+        @"username": username,
+        @"password": password,
+    };
+    NSError *jsonError;
+    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:parameters options:0 error:&jsonError];
+    if (jsonError) {
+        if (failBlock) {
+            failBlock(jsonError);
+        }
+        return;
+    }
+    request.HTTPBody = jsonData;
+
+    @weakify(self);
+    NSURLSessionDataTask *task = [session dataTaskWithRequest:request completionHandler:^(NSData * _Nullable data, NSURLResponse * _Nullable response, NSError * _Nullable error) {
+        @strongify(self);
+        if (error) {
+            [self handleRequestFailed:error failBlock:failBlock];
+            return;
+        }
+        NSError *jsonParsingError;
+        id responseObject = [NSJSONSerialization JSONObjectWithData:data options:0 error:&jsonParsingError];
+        if (jsonParsingError) {
+            [self handleRequestFailed:jsonParsingError failBlock:failBlock];
+            return;
+        }
+        [self handleRequestSuccess:responseObject sucBlock:sucBlock failBlock:failBlock];
+    }];
+
+    [task resume];
 }
 
 @end
