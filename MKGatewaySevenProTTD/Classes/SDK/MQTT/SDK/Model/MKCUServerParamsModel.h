@@ -1,29 +1,18 @@
+//
+//  MKCUServerParamsModel.h
+//  MKGatewaySevenProTTD_Example
+//
+//  Created by aa on 2024/11/4.
+//  Copyright © 2024 aadyx2007@163.com. All rights reserved.
+//
 
+#import <Foundation/Foundation.h>
 
-typedef NS_ENUM(NSInteger, MKCUMQTTSessionManagerState) {
-    MKCUMQTTSessionManagerStateStarting,
-    MKCUMQTTSessionManagerStateConnecting,
-    MKCUMQTTSessionManagerStateError,
-    MKCUMQTTSessionManagerStateConnected,
-    MKCUMQTTSessionManagerStateClosing,
-    MKCUMQTTSessionManagerStateClosed
-};
+#import "MKScannerServerConfigDefines.h"
 
+NS_ASSUME_NONNULL_BEGIN
 
-@protocol MKCUServerManagerProtocol <NSObject>
-
-- (void)cu_didReceiveMessage:(NSDictionary *)data onTopic:(NSString *)topic;
-
-- (void)cu_didChangeState:(MKCUMQTTSessionManagerState)newState;
-
-@end
-
-
-
-
-#pragma mark ****************************************连接参数************************************************
-
-@protocol MKCUServerParamsProtocol <NSObject>
+@interface MKCUServerParamsModel : NSObject<MKScannerServerParamsManagerProtocol>
 
 /// 1-64 Characters
 @property (nonatomic, copy)NSString *host;
@@ -65,4 +54,25 @@ typedef NS_ENUM(NSInteger, MKCUMQTTSessionManagerState) {
 /// 对于app是.p12证书
 @property (nonatomic, copy)NSString *clientFileName;
 
+
+
+
+
+
+
+
+/// 将参数保存到本地，下次启动通过该参数连接服务器
+/// @param protocol protocol
+- (BOOL)saveServerParams:(id <MKScannerServerParamsProtocol>)protocol;
+
+/**
+ 清除本地记录的设置信息
+ */
+- (BOOL)clearLocalData;
+
+/// 判断当前的服务器参数是否具备连接服务器的要求
+- (BOOL)paramsCanConnectServer;
+
 @end
+
+NS_ASSUME_NONNULL_END

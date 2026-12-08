@@ -38,7 +38,7 @@ static NSString *const fileName = @"MKCUServerParams.txt";
 
 #pragma mark - public method
 
-- (BOOL)saveServerParams:(id <MKCUServerParamsProtocol>)protocol {
+- (BOOL)saveServerParams:(id <MKScannerServerParamsProtocol>)protocol {
     if (![self checkServerDataProtocol:protocol]) {
         return NO;
     }
@@ -93,7 +93,7 @@ static NSString *const fileName = @"MKCUServerParams.txt";
     self.clientFileName = self.serverParams[@"clientFileName"];
 }
 
-- (BOOL)checkServerDataProtocol:(id <MKCUServerParamsProtocol>)protocol {
+- (BOOL)checkServerDataProtocol:(id <MKScannerServerParamsProtocol>)protocol {
     if (!MKMQTTValidStr(protocol.host) || protocol.host.length > 64 || ![MKMQTTServerSDKAdopter asciiString:protocol.host]) {
         return NO;
     }

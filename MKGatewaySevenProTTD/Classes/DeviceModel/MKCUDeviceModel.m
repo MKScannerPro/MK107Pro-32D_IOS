@@ -8,6 +8,8 @@
 
 #import "MKCUDeviceModel.h"
 
+#import "MKScannerDeviceDBConfig.h"
+
 #import "MKMacroDefines.h"
 
 #import "MKCUMQTTDataManager.h"
@@ -32,6 +34,18 @@
         return [MKCUMQTTDataManager shared].serverParams.subscribeTopic;
     }
     return self.publishedTopic;
+}
+
++ (MKScannerDeviceDBConfig *)dbConfig {
+    static MKScannerDeviceDBConfig *config = nil;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        config = [MKScannerDeviceDBConfig configWithDBName:@"CUDeviceDB"
+                                                tableName:@"CUDeviceTable"
+                                              deviceClass:[MKCUDeviceModel class]
+                                             extraColumns:@[@"lwtStatus", @"lwtTopic"]];
+    });
+    return config;
 }
 
 @end

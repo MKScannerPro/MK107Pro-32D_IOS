@@ -1,3 +1,5 @@
+#import <Foundation/Foundation.h>
+
 
 typedef NS_ENUM(NSInteger, mk_cu_keyResetType) {
     mk_cu_keyResetType_powerOnOneMin,     //Press in 1 min after powered
