@@ -20,8 +20,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)cu_updateLoadButtonAction;
 
-- (void)cu_powerButtonAction;
-
 - (void)cu_scannerStatusChanged:(BOOL)isOn;
 
 - (void)cu_manageBleDeviceAction;

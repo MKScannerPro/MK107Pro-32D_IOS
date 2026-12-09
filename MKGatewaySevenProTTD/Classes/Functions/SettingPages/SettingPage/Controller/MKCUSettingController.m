@@ -57,7 +57,8 @@
 #import "MKCUResetByButtonModel.h"
 
 @interface MKCUSettingController ()<UITableViewDelegate,
-UITableViewDataSource>
+UITableViewDataSource,
+mk_textSwitchCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;
 

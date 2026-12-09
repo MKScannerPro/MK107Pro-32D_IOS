@@ -138,7 +138,7 @@
     }
     
     __block BOOL success = NO;
-    [MKCUMQTTInterface cu_configFilterByOtherDatas:self.isOn relationship:relationship rawDataList:tempList macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCUMQTTInterface cu_configFilterByOtherDatas:self.isOn relationship:relationship rawDataList:(NSArray <mk_cu_BLEFilterRawDataProtocol>*)tempList macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
